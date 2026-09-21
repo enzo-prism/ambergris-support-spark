@@ -245,3 +245,9 @@ Do not:
 - create fake commerce events for nonprofit actions that are not real checkout steps
 - add personally identifying information to event parameters
 - duplicate Enhanced Measurement outbound `click` events
+
+## Form delivery and membership interest
+
+Contact emits `contact_form_start`, then `contact_form_submit` and `generate_lead` only after Formspree accepts the submission. Membership emits `membership_form_start`, then `membership_form_submit` and `generate_lead` with `lead_type=membership_interest`, `lead_source=monthly_investment`, and `form_id=membership`. Neither path sends name, email, phone, or inquiry text to analytics. Honeypot suppression, failed validation, and failed delivery do not emit conversions. Membership interest is not a payment or paid subscription.
+
+Tracking is optional: it cannot change a successfully accepted form into a failure. Browser storage denial does not break debug-mode initialization. Provider receipt and notification delivery are separate from analytics ingestion; use the runbook in `docs/forms.md`.

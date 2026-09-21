@@ -113,3 +113,9 @@ Prefer:
 - sized image frames with `object-cover` for photo cards
 
 See [`docs/design.md`](design.md) for the visual rules behind those guardrails.
+
+## Form delivery boundary
+
+The site has two native intake forms, not a payment or booking backend. `ContactForm.tsx` and `MembershipForm.tsx` use React Hook Form and Zod. Their typed payload adapters call `src/lib/formspree.ts`, which validates canonical Formspree endpoints, posts JSON, checks the official AJAX success response, and aborts after 20 seconds. Provider failures leave entered values intact and display persistent accessible feedback. There are no automatic retries of POSTs.
+
+`VITE_FORMSPREE_CONTACT_ID` and `VITE_FORMSPREE_MEMBERSHIP_ID` are build-time public endpoint identifiers. Authenticated provider readback keys must never enter the browser bundle. Production Vercel builds reject missing/invalid endpoint configuration. CI runs type checking and mocked transport/UI tests as well as lint and the prerender build. Live provider tests are manual and explicitly authorized, never part of CI.

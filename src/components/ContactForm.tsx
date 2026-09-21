@@ -70,7 +70,10 @@ const UNCONFIGURED_MESSAGE =
 const ContactForm: React.FC = () => {
   const { toast } = useToast();
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
-  const [hasStarted, setHasStarted] = useState(false);
+  const hasStarted = useRef(false);
+  const inFlight = useRef(false);
+  const accepted = useRef(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const successHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const isConfigured = Boolean(getContactFormEndpoint());
 
@@ -93,59 +96,44 @@ const ContactForm: React.FC = () => {
   });
 
   const markStarted = () => {
-    if (hasStarted) {
+    if (hasStarted.current) {
       return;
     }
-    setHasStarted(true);
-    trackContactFormStarted("contact_section", "first_party");
+    hasStarted.current = true;
+    try { trackContactFormStarted("contact_section", "first_party"); } catch { /* optional analytics */ }
   };
 
   const onSubmit = async (values: ContactFormValues) => {
+    if (inFlight.current || accepted.current) return;
     if (values.website?.trim()) {
+      accepted.current = true;
       setSubmitState("success");
       return;
     }
-
+    inFlight.current = true;
+    setSubmitError(null);
     setSubmitState("submitting");
-
-    const result = await submitContactForm({
-      firstName: values.firstName,
-      lastName: values.lastName,
-      email: values.email,
-      phone: values.phone ?? "",
-      inquiry: values.inquiry,
-    });
-
-    switch (result.status) {
-      case "success":
+    try {
+      const result = await submitContactForm({
+        firstName: values.firstName,
+        lastName: values.lastName,
+        email: values.email,
+        phone: values.phone ?? "",
+        inquiry: values.inquiry,
+      });
+      if (result.status === "success") {
+        accepted.current = true;
         setSubmitState("success");
-        trackContactFormSubmitted("contact_section", "first_party");
         form.reset();
-        toast({
-          title: "Message sent",
-          description: "Thank you. We'll get back to you shortly.",
-        });
-        return;
-      case "unconfigured":
+        toast({ title: "Message sent", description: "Thank you. We'll get back to you shortly." });
+        // Tracking must never turn an accepted submission into a failure.
+        try { trackContactFormSubmitted("contact_section", "first_party"); } catch { /* optional analytics */ }
+      } else {
         setSubmitState("idle");
-        toast({
-          variant: "destructive",
-          title: "We could not send your message yet",
-          description: UNCONFIGURED_MESSAGE,
-        });
-        return;
-      case "error":
-        setSubmitState("idle");
-        toast({
-          variant: "destructive",
-          title: "We could not send your message",
-          description: result.message,
-        });
-        return;
-      default: {
-        const _exhaustive: never = result;
-        return _exhaustive;
+        setSubmitError(result.status === "unconfigured" ? UNCONFIGURED_MESSAGE : result.message);
       }
+    } finally {
+      inFlight.current = false;
     }
   };
 
@@ -167,7 +155,13 @@ const ContactForm: React.FC = () => {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      <form aria-label="Contact Belize Kids" aria-busy={submitState === "submitting"} onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        {submitError && (
+          <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
+            <p>{submitError}</p>
+            <p className="mt-2">Your entries are still here. You can retry or use the alternative contact form below.</p>
+          </div>
+        )}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}

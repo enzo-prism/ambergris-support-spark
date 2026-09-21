@@ -1,9 +1,10 @@
 import React from "react";
 import { renderToString } from "react-dom/server";
-import { HelmetProvider } from "react-helmet-async";
+import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { StaticRouter } from "react-router-dom/server";
 
 import App from "./App";
+import AnalyticsBootstrap from "./components/AnalyticsBootstrap";
 import { projects } from "./content/projects";
 
 const staticRoutes = [
@@ -23,12 +24,13 @@ export const prerenderRoutes = [
 ];
 
 export const renderRoute = (url: string) => {
-  const helmetContext: { helmet?: Record<string, { toString: () => string }> } =
+  const helmetContext: { helmet?: HelmetServerState } =
     {};
 
   const html = renderToString(
     <HelmetProvider context={helmetContext}>
       <StaticRouter location={url}>
+        <AnalyticsBootstrap />
         <App />
       </StaticRouter>
     </HelmetProvider>,

@@ -199,7 +199,7 @@ const persistAnalyticsDebugFlag = () => {
   const searchParams = new URLSearchParams(window.location.search);
 
   if (searchParams.get(ANALYTICS_DEBUG_QUERY_PARAM) === "1") {
-    window.sessionStorage.setItem(ANALYTICS_DEBUG_STORAGE_KEY, "1");
+    try { window.sessionStorage.setItem(ANALYTICS_DEBUG_STORAGE_KEY, "1"); } catch { /* Storage can be blocked; tracking must stay optional. */ }
   }
 };
 
@@ -611,6 +611,20 @@ export const trackContactFormSubmitted = (source: string, form: string) => {
   } satisfies AnalyticsParameters;
 
   sendAnalyticsEvent("contact_form_submit", parameters);
+  sendAnalyticsEvent("generate_lead", parameters);
+};
+
+export const trackMembershipFormStarted = () => {
+  sendAnalyticsEvent("membership_form_start", {
+    ...getPageContext(), lead_source: "monthly_investment", form_id: "membership", lead_type: "membership_interest",
+  });
+};
+
+export const trackMembershipFormSubmitted = () => {
+  const parameters = {
+    ...getPageContext(), lead_source: "monthly_investment", form_id: "membership", lead_type: "membership_interest",
+  } satisfies AnalyticsParameters;
+  sendAnalyticsEvent("membership_form_submit", parameters);
   sendAnalyticsEvent("generate_lead", parameters);
 };
 

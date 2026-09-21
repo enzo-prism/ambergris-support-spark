@@ -7,8 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Lock, CreditCard, Mail, User, Phone, Users, CheckCircle2, Loader2 } from "lucide-react";
-import { submitMembershipForm } from "@/lib/membershipForm";
+import { Lock, Heart, Mail, User, Phone, Users, CheckCircle2, Loader2 } from "lucide-react";
+import { getMembershipFormEndpoint, submitMembershipForm } from "@/lib/membershipForm";
+
+import { trackMembershipFormStarted, trackMembershipFormSubmitted } from "@/lib/analytics";
 
 const formSchema = z.object({
   firstName: z
@@ -26,6 +28,7 @@ const formSchema = z.object({
     .trim()
     .email({ message: "Please enter a valid email address" })
     .max(254, { message: "Please enter a valid email address" }),
+  website: z.string().optional(),
   phone: z
     .string()
     .trim()
@@ -46,6 +49,12 @@ const ICON_CLASS =
 const MembershipForm: React.FC = () => {
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const inFlight = useRef(false);
+  const accepted = useRef(false);
+  const hasStarted = useRef(false);
+  const isConfigured = Boolean(getMembershipFormEndpoint());
   const successHeadingRef = useRef<HTMLHeadingElement | null>(null);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -54,6 +63,7 @@ const MembershipForm: React.FC = () => {
       lastName: "",
       email: "",
       phone: "",
+      website: "",
     },
   });
 
@@ -63,34 +73,43 @@ const MembershipForm: React.FC = () => {
     }
   }, [submitted]);
 
+  const markStarted = () => {
+    if (hasStarted.current) return;
+    hasStarted.current = true;
+    try { trackMembershipFormStarted(); } catch { /* optional analytics */ }
+  };
+
   const onSubmit = async (data: FormValues) => {
-    const result = await submitMembershipForm({
-      firstName: data.firstName,
-      lastName: data.lastName,
-      email: data.email,
-      phone: data.phone ?? "",
-    });
-
-    if (result.status === "success") {
-      toast({
-        title: "Membership registration started",
-        description: "Thank you for your interest! We'll contact you shortly to complete your membership setup.",
-      });
-
-      form.reset();
+    if (inFlight.current || accepted.current) return;
+    if (data.website?.trim()) {
+      accepted.current = true;
       setSubmitted(true);
-    } else if (result.status === "unconfigured") {
-      toast({
-        title: "Submission failed",
-        description: "Online signup is not connected yet. Please try again later.",
-        variant: "destructive",
+      return;
+    }
+    inFlight.current = true;
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const result = await submitMembershipForm({
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        phone: data.phone ?? "",
       });
-    } else {
-      toast({
-        title: "Submission failed",
-        description: result.message,
-        variant: "destructive",
-      });
+      if (result.status === "success") {
+        accepted.current = true;
+        form.reset();
+        setSubmitted(true);
+        toast({ title: "Interest received", description: "We'll contact you about monthly giving. No payment has been taken." });
+        try { trackMembershipFormSubmitted(); } catch { /* optional analytics */ }
+      } else {
+        setSubmitError(result.status === "unconfigured"
+          ? "Online signup is unavailable. Please use the contact form below to ask about monthly giving."
+          : result.message);
+      }
+    } finally {
+      inFlight.current = false;
+      setSubmitting(false);
     }
   };
 
@@ -149,12 +168,12 @@ const MembershipForm: React.FC = () => {
                 
                 <div className="mt-8 flex items-center">
                   <Lock className="h-5 w-5 mr-2" aria-hidden="true" />
-                  <span className="text-sm">Secure payment processing</span>
+                  <span className="text-sm">Secure contact form</span>
                 </div>
                 
                 <div className="flex items-center mt-4">
-                  <CreditCard className="h-5 w-5 mr-2" aria-hidden="true" />
-                  <span className="text-sm">Cancel your membership anytime</span>
+                  <Heart className="h-5 w-5 mr-2" aria-hidden="true" />
+                  <span className="text-sm">No payment collected here</span>
                 </div>
               </div>
               
@@ -169,21 +188,30 @@ const MembershipForm: React.FC = () => {
                       tabIndex={-1}
                       className="text-xl font-bold text-gray-800 mb-2 focus:outline-none"
                     >
-                      Membership registration started
+                      Interest received
                     </h3>
                     <p className="text-gray-600 mb-6">
-                      Thank you for your interest! We&apos;ll contact you shortly to complete your membership setup.
+                      Thank you for your interest. We&apos;ll contact you about monthly giving. No payment has been taken.
                     </p>
                     <Button
                       variant="belizeBlue"
-                      onClick={() => setSubmitted(false)}
+                      onClick={() => { setSubmitted(false); hasStarted.current = false; accepted.current = false; }}
                     >
-                      Add another member
+                      Send another inquiry
                     </Button>
                   </div>
                 ) : (
                 <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-4">
+                  <form aria-label="Monthly membership interest" aria-busy={submitting} onFocus={markStarted} onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-4">
+                    {submitError && (
+                      <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
+                        <p>{submitError}</p>
+                        <p className="mt-2">Your entries are still here. You can retry or <a href="/#contact" className="underline">contact us about monthly giving</a>.</p>
+                      </div>
+                    )}
+                    {!isConfigured && !submitError && (
+                      <p className="text-sm text-gray-600">Online signup is unavailable. Please <a href="/#contact" className="underline">contact us about monthly giving</a>.</p>
+                    )}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
@@ -277,17 +305,21 @@ const MembershipForm: React.FC = () => {
                       )}
                     />
                     
-                    <Button type="submit" variant="belizeBlue" className="w-full mt-4 py-6 flex items-center justify-center" disabled={form.formState.isSubmitting}>
-                      {form.formState.isSubmitting ? (
+                    <div className="sr-only" aria-hidden="true">
+                      <label htmlFor="membership-website">Website</label>
+                      <Input id="membership-website" tabIndex={-1} autoComplete="off" {...form.register("website")} />
+                    </div>
+                    <Button type="submit" variant="belizeBlue" className="w-full mt-4 py-6 flex items-center justify-center" disabled={submitting}>
+                      {submitting ? (
                         <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden="true" />
                       ) : (
                         <Users className="mr-2 h-5 w-5" aria-hidden="true" />
                       )}
-                      {form.formState.isSubmitting ? "Joining…" : "Join Monthly Membership"}
+                      {submitting ? "Sending…" : "Send membership interest"}
                     </Button>
                     
                     <p className="text-xs text-gray-500 text-center mt-4">
-                      You'll be contacted to complete payment setup. Your information is secure and will never be shared.
+                      This form sends your interest to Belize Kids through Formspree. No payment is collected. See our <a href="/privacy" className="underline">privacy policy</a>.
                     </p>
                   </form>
                 </Form>

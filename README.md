@@ -68,6 +68,8 @@ nvm use
 npm install
 npm run dev
 npm run lint
+npm run typecheck
+npm test
 npm run build
 npm run preview
 ```
@@ -76,7 +78,9 @@ Local setup notes:
 - CI and Vercel both run on Node 24.x. Use [`.nvmrc`](.nvmrc) to match production locally.
 - If the local directory is not linked to Vercel yet, run `vercel link --yes --scope enzo-design-prisms-projects --project belize-kids`.
 - Pull local environment metadata with `vercel pull --yes --environment=development --scope enzo-design-prisms-projects`.
-- Homepage contact posts to Formspree. Copy [`.env.example`](.env.example) and set `VITE_FORMSPREE_CONTACT_ID` locally. Enzo must also add that same variable on the Vercel project `belize-kids` (Production and Preview). Use the Formspree form hash or the full `https://formspree.io/f/...` URL. Do not commit the id. Until it is set, the form still requires a nature of inquiry, but delivery falls back to the Typeform link.
+- Both contact and monthly-membership interest forms submit directly to Formspree. Set `VITE_FORMSPREE_CONTACT_ID` and `VITE_FORMSPREE_MEMBERSHIP_ID` in `.env.local` for local testing, and on Vercel for Production and Preview. Each accepts an alphanumeric form hash or canonical `https://formspree.io/f/<hash>` URL. Vite embeds these public endpoint IDs at build time; redeploy after changes. Never add private Formspree API keys to a `VITE_` variable.
+- Production builds on Vercel fail if either endpoint is missing or invalid. Missing local configuration shows recovery guidance; contact retains its Typeform fallback, and membership links to contact.
+- See [`docs/forms.md`](docs/forms.md) for payloads, failure handling, test coverage, and end-to-end verification. Membership collects interest only; it does not charge or start a subscription.
 
 Build pipeline:
 - `npm run build:client` builds the browser bundle
@@ -126,6 +130,8 @@ Local verification before shipping:
 
 ```bash
 npm run lint
+npm run typecheck
+npm test
 npm run build
 ```
 
@@ -145,7 +151,7 @@ Recommended release flow:
 ## Maintenance Checklist
 
 When editing this project, verify:
-- `npm run lint` passes
+- `npm run lint`, `npm run typecheck`, and `npm test` pass
 - `npm run build` passes
 - prerendered HTML exists for important routes
 - canonical URLs use `https://www.belizekids.org`
