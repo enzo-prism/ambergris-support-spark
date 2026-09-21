@@ -63,4 +63,15 @@ September 20, 2026: type checking, lint (six existing Fast Refresh warnings), al
 
 Local Vite preview serves the homepage fallback for slashless deep routes; use an exact static-route mapping or the trailing-slash route to inspect the generated page. Production Vercel route resolution is checked separately.
 
-Production test results will be recorded after deployment and provider readback. Local checks alone are not delivery proof.
+Production source commit: `bf437befa9668f9628e67143610ccea819a8c3d2`, pushed to `main` and deployed to `https://www.belizekids.org`. [GitHub CI](https://github.com/enzo-prism/ambergris-support-spark/actions/runs/35557433023) passed; the Vercel production deployment succeeded.
+
+Two labeled browser tests were sent exactly once on September 21 UTC (September 20 Pacific). Both returned HTTP 200 with `{ "next": "/thanks?language=en", "ok": true }`, displayed their confirmation, and focused the success heading. Empty required-field validation blocked transmission. Membership worked through site navigation and direct page load. Both forms fit a 390px mobile viewport without horizontal overflow; mobile membership validation passed. No production-domain console errors were observed during the browser checks.
+
+| Form | Test marker | Formspree record | Provider timestamp (UTC) | Persistence | Notification status |
+|---|---|---|---|---|---|
+| Belize Kids - Contact | `BKQA-20260921-C` | `156795984` | 2026-09-21 03:25 | Inbox; expected payload verified | `delivered` |
+| Belize Kids - Membership | `BKQA-20260921-M` | `156796052` | 2026-09-21 03:26 | Inbox; expected interest-only payload verified | `processed`; delivery not yet confirmed |
+
+Authenticated Formspree readback confirmed both records, with zero submissions in each spam folder. The membership form and submission archive are enabled; its existing email workflow is enabled. No recipient, routing, or spam-protection settings were changed. Test records were retained for traceability. Private recipient addresses and unrelated submissions are excluded from this record.
+
+**Remaining delivery verification:** membership email is processed, which must not be represented as delivered. The existing recipient must confirm receipt, or Formspree must show `delivered`, before both notification paths can be called fully verified. Do not resend merely to change this status. Analytics event behavior is covered by tests; downstream GA4 ingestion was not verified in this release.
