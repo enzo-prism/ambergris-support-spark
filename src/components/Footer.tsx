@@ -1,3 +1,4 @@
+import PrismSignature from "./PrismSignature";
 import React from "react";
 import { Link } from "react-router-dom";
 import { Facebook, ArrowRight } from "lucide-react";
@@ -133,6 +134,7 @@ const Footer: React.FC = () => {
             </Link>
           </div>
         </div>
+        <PrismSignature />
       </div>
     </footer>
   );
