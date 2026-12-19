@@ -7,6 +7,8 @@ import App from "./App";
 import AnalyticsBootstrap from "./components/AnalyticsBootstrap";
 import { projects } from "./content/projects";
 
+export { projects };
+
 const staticRoutes = [
   "/",
   "/projects",

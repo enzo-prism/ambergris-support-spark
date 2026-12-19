@@ -51,7 +51,7 @@ const ClinicLocation: React.FC<ClinicLocationProps> = ({ minimal = false }) => {
         <Button variant="outline" className="w-full mb-4 justify-between">
           <div className="flex items-center">
             <MapPin className="h-5 w-5 text-belize-coral mr-2" />
-            <span className="text-sm md:text-base">SBVC Location</span>
+            <span className="text-sm md:text-base">Map and directions</span>
           </div>
           <ExternalLink className="h-4 w-4 ml-2" />
         </Button>

@@ -21,12 +21,16 @@ const template = rawTemplate
     "",
   );
 
-const { prerenderRoutes, renderRoute } = await import(
+const { prerenderRoutes, renderRoute, projects } = await import(
   pathToFileURL(serverEntryPath).href
 );
 
 const APP_HEAD_PLACEHOLDER = '<meta name="ssr-head" content="__APP_HEAD__" />';
 const APP_HTML_PLACEHOLDER = "__APP_HTML__";
+
+if (!template.includes(APP_HEAD_PLACEHOLDER) || !template.includes(APP_HTML_PLACEHOLDER)) {
+  throw new Error("Missing SSR placeholders. Run npm run build with a fresh Vite template.");
+}
 
 const writeHtmlFile = async (routePath, html) => {
   if (routePath === "/") {
@@ -69,11 +73,25 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
 
 const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /404\nDisallow: /api/\nDisallow: /_vercel/\n\nSitemap: ${siteOrigin}/sitemap.xml\n`;
 
-const llmsTxt = `# Belize Kids\n\nBelize Kids is a nonprofit supporting children in Belize through transparent investments in healthcare, education, and community development.\n\nPrimary website: ${siteOrigin}\nKey routes:\n${sitemapRoutes
-  .map((routePath) =>
-    routePath === "/" ? "- /" : `- ${routePath}`,
-  )
-  .join("\n")}\n`;
+const llmsTxt = `# Belize Kids
+
+> Belize Kids is a US nonprofit supporting education and eye care for children in Belize.
+
+- [Belize Kids](${siteOrigin}/): Scholarships, school supplies, community programs and ways to help.
+- [Stanford Belize Vision Clinic](${siteOrigin}/doctors): Check this page for confirmed visit dates and the clinic location in San Pedro. Project stories describe past visits.
+- [Leadership](${siteOrigin}/leadership): Co-founders, board members and local team.
+- [Monthly giving](${siteOrigin}/monthly-investment): Mailing instructions and a form to express interest. The form does not take payment.
+- [Contact](${siteOrigin}/#contact): Ask Belize Kids about visits, donations or volunteering.
+
+## [Project stories](${siteOrigin}/projects)
+
+${projects.map(({ title, slug, date }) => `- [${title}](${siteOrigin}/projects/${slug}) — ${date}`).join("\n")}
+
+## Policies
+
+- [Privacy](${siteOrigin}/privacy)
+- [Terms](${siteOrigin}/terms)
+`;
 
 await fs.writeFile(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8");
 await fs.writeFile(path.join(distDir, "robots.txt"), robotsTxt, "utf8");

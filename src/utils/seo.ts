@@ -1,40 +1,18 @@
+import { format, parse } from "date-fns";
 import type { ProjectRecord } from "@/content/projects";
-import { buildSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE } from "@/lib/site";
+import { buildSiteUrl, organization } from "@/lib/site";
 
-export const generateProjectStructuredData = (project: ProjectRecord) => {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": project.title,
-    "description": `${project.highlights.join(", ")}. Transparent ${project.category} initiatives improving children's lives in Belize.`,
-    "author": {
-      "@type": "Organization",
-      "name": SITE_NAME,
-      "url": buildSiteUrl("/")
-    },
-    "publisher": {
-      "@type": "Organization", 
-      "name": SITE_NAME,
-      "logo": {
-        "@type": "ImageObject",
-        "url": buildSiteUrl(SITE_OG_IMAGE)
-      }
-    },
-    "datePublished": project.date,
-    "dateModified": "2025-08-20",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": buildSiteUrl(`/projects/${project.slug}`)
-    },
-    "articleSection": project.category,
-    "keywords": `${project.category} Belize, children charity ${project.category}, Belize Kids ${project.category}`,
-    "about": {
-      "@type": "Organization",
-      "name": SITE_NAME,
-      "description": SITE_DESCRIPTION
-    }
-  };
-};
+export const generateProjectStructuredData = (project: ProjectRecord) => ({
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: project.title,
+  description: project.metaDescription,
+  author: { "@type": "Person", name: project.author },
+  publisher: organization,
+  datePublished: format(parse(project.date, "MMMM d, yyyy", new Date(0)), "yyyy-MM-dd"),
+  mainEntityOfPage: buildSiteUrl(`/projects/${project.slug}`),
+  articleSection: project.category,
+});
 
 export const generateBreadcrumbSchema = (items: Array<{name: string, url: string}>) => {
   return {

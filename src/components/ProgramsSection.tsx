@@ -16,7 +16,8 @@ const ProgramsSection: React.FC = () => {
       description: "Investing in educational infrastructure, textbooks, uniforms, and supplies to help schools provide better learning environments for children.",
       color: "bg-belize-green",
       hoverColor: "hover:bg-belize-green/90",
-      category: "education"
+      path: "/projects/sprc-primary-school",
+      link: "San Pedro school project"
     },
     {
       icon: <HeartPulse className="h-12 w-12 text-white" />,
@@ -24,7 +25,8 @@ const ProgramsSection: React.FC = () => {
       description: "Supporting healthcare services like the Stanford Belize Vision Clinic to ensure children receive the medical attention they need to thrive.",
       color: "bg-belize-teal",
       hoverColor: "hover:bg-belize-teal/90",
-      category: "healthcare"
+      path: "/doctors",
+      link: "Eye clinic in San Pedro"
     },
     {
       icon: <Home className="h-12 w-12 text-white" />,
@@ -32,7 +34,8 @@ const ProgramsSection: React.FC = () => {
       description: "Building and maintaining safe recreational spaces where children can play, exercise, and develop social skills.",
       color: "bg-belize-coral",
       hoverColor: "hover:bg-belize-coral/90",
-      category: "all"
+      path: "/projects",
+      link: "Explore projects"
     },
     {
       icon: <Laptop className="h-12 w-12 text-white" />,
@@ -40,7 +43,8 @@ const ProgramsSection: React.FC = () => {
       description: "Constructing facilities such as internet centers in remote villages to bridge the digital divide and provide access to technology.",
       color: "bg-belize-blue",
       hoverColor: "hover:bg-belize-blue/90",
-      category: "all"
+      path: "/projects",
+      link: "Explore projects"
     }
   ];
 
@@ -49,10 +53,10 @@ const ProgramsSection: React.FC = () => {
       <div className="container-custom">
         <Reveal className="mx-auto mb-16 max-w-3xl text-center">
           <span className="section-eyebrow mb-4">Our Focus Areas</span>
-          <h2 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">Making a Difference Through Our Programs</h2>
+          <h2 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">How does Belize Kids help children?</h2>
           <p className="text-lg text-gray-700">
-            Founded by Don Listwin, BelizeKids.org addresses the diverse needs of children in Belize, 
-            focusing on healthcare, education, and community development through strategic partnerships.
+            We work with local schools, the San Pedro Lions Club and visiting eye doctors.
+            Our projects range from furnishing classrooms to providing vision screening equipment.
           </p>
         </Reveal>
 
@@ -74,9 +78,9 @@ const ProgramsSection: React.FC = () => {
                 </CardDescription>
               </CardContent>
               <CardFooter className="px-6 pb-6">
-                <Button asChild variant="ghost" className="p-0 h-auto text-belize-green hover:text-belize-blue hover:bg-transparent">
-                  <Link to={`/projects?tab=${program.category}`}>
-                    Learn more <ArrowRight className="ml-1 h-4 w-4" />
+                <Button asChild variant="ghost" className="p-0 h-auto whitespace-normal text-left text-belize-green hover:text-belize-blue hover:bg-transparent">
+                  <Link to={program.path}>
+                    {program.link} <ArrowRight className="ml-1 h-4 w-4" />
                   </Link>
                 </Button>
               </CardFooter>
@@ -134,7 +138,7 @@ const ProgramsSection: React.FC = () => {
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                     </div>
-                    <span className="text-sm">Only dedicated eye clinic on the island</span>
+                    <span className="text-sm">Eye screenings for children and adults</span>
                   </li>
                   <li className="flex items-start">
                     <div className="rounded-full bg-belize-green/20 p-0.5 mr-3 mt-1">
@@ -153,10 +157,10 @@ const ProgramsSection: React.FC = () => {
                     <span className="text-sm">Collaboration with Belize Council for the Visually Impaired (BCVI)</span>
                   </li>
                 </ul>
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <Button asChild variant="belizeBlue">
                     <Link to="/projects/october-vision-clinic">
-                      Learn More <ArrowRight className="ml-2 h-4 w-4" />
+                      Clinic history <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
                   <Button
@@ -241,7 +245,7 @@ const ProgramsSection: React.FC = () => {
           </div>
           <div className="md:w-1/2">
             <Image 
-              src="https://imgur.com/TmGauI4" 
+              src="/belize-classroom.webp"
               alt="Belizean students in a classroom" 
               className="h-64 w-full rounded-lg object-cover shadow-md md:h-80"
             />

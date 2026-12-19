@@ -10,6 +10,8 @@ import { Separator } from "@/components/ui/separator";
 import { Briefcase, HeartHandshake, GraduationCap, Globe, Lightbulb, UserCog } from "lucide-react";
 import { buildSiteUrl } from "@/lib/site";
 
+const description = "Meet Belize Kids co-founders Don Listwin and Hilary Valentine, the US board and the local team supporting schools and eye care in San Pedro, Belize.";
+
 const Leadership: React.FC = () => {
   const boardMembers = [{
     name: "Don Listwin",
@@ -24,13 +26,13 @@ const Leadership: React.FC = () => {
   
   return <>
       <Helmet>
-        <title>Leadership Team - Experienced Founders & Board Members | Belize Kids</title>
-        <meta name="description" content="Meet our leadership team: Don Listwin (tech entrepreneur), Hilary Valentine (philanthropist), Rebecca Coutant (local expert), and dedicated board members working to improve children's lives in Belize." />
-        <meta property="og:title" content="Leadership Team - Experienced Founders & Board Members | Belize Kids" />
-        <meta property="og:description" content="Meet our leadership team: Don Listwin (tech entrepreneur), Hilary Valentine (philanthropist), Rebecca Coutant (local expert), and dedicated board members working to improve children's lives in Belize." />
+        <title>Don Listwin, Hilary Valentine and the Belize Kids Team</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content="Don Listwin, Hilary Valentine and the Belize Kids Team" />
+        <meta property="og:url" content={buildSiteUrl("/leadership")} />
+        <meta property="og:description" content={description} />
         <meta property="og:image" content={buildSiteUrl("/lovable-uploads/812b0d25-46e7-4113-9dde-e057f9d49833.png")} />
         <meta property="og:type" content="website" />
-        <meta name="keywords" content="Belize Kids leadership, Don Listwin, Hilary Valentine, charity founders, nonprofit board, philanthropy leaders" />
         <link rel="canonical" href={buildSiteUrl("/leadership")} />
       </Helmet>
       
@@ -44,10 +46,9 @@ const Leadership: React.FC = () => {
             <div className="max-w-4xl mx-auto mb-16 text-center">
               <h1 className="text-4xl md:text-5xl font-bold text-belize-green mb-4">Our Leadership Team</h1>
               <p className="text-lg text-gray-700 leading-relaxed">
-                At Belize Kids, our leadership team is a diverse group of passionate individuals united by a shared 
-                commitment to improving the lives of children in Belize. With backgrounds spanning technology, 
-                philanthropy, education, and local business, our leaders bring a wealth of experience and a deep 
-                connection to the communities we serve.
+                Don Listwin and Hilary Valentine co-founded Belize Kids. In Belize, co-executive
+                directors Rebecca Coutant and Jeff Spiegel work with local partners on school
+                projects and eye care in San Pedro.
               </p>
             </div>
 

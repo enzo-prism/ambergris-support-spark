@@ -20,13 +20,13 @@ const RecurringInvestmentHero: React.FC = () => {
         <div className="flex-1 text-center lg:text-left">
           <Badge variant="blue" className="mb-3 gap-2 px-3 py-1.5 text-sm font-medium sm:mb-4 sm:px-4 sm:py-2 sm:text-base">
             <CreditCard className="h-4 w-4 sm:h-5 sm:w-5" />
-            Monthly Recurring Investment
+            Monthly Giving
           </Badge>
           <h1 className="mb-4 text-3xl font-bold leading-tight text-gray-900 sm:mb-6 sm:text-4xl md:text-5xl lg:text-6xl">
-            Invest <span className="text-belize-blue">Monthly</span> in Belize's Future
+            Support Children in Belize <span className="text-belize-blue">Every Month</span>
           </h1>
           <p className="text-base sm:text-lg md:text-xl text-gray-700 mb-6 sm:mb-8 max-w-2xl mx-auto lg:mx-0">
-            Create lasting change for children in Belize through consistent monthly support. Your recurring investment helps provide sustainable healthcare and education.
+            Monthly donations help pay for school supplies, scholarships and eye care. Mail a check or use the form to ask about monthly giving. The form collects no payment.
           </p>
           <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 sm:gap-4">
             <Button
@@ -44,7 +44,7 @@ const RecurringInvestmentHero: React.FC = () => {
                 }
               >
                 <CreditCard className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
-                Start Monthly Investment
+                Ways to Give
                 <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
               </a>
             </Button>
@@ -55,8 +55,11 @@ const RecurringInvestmentHero: React.FC = () => {
             <div className="relative animate-float">
               <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-belize-green/10 shadow-2xl">
                 <Image 
-                  src="https://imgur.com/jbbWRFj" 
-                  alt="Group of smiling Belizean children representing the beneficiaries of the monthly investment program" 
+                  src="/monthly-giving.webp"
+                  width={1024}
+                  height={768}
+                  loading="eager"
+                  alt="Children standing beside a hammock in Belize"
                   className="h-full w-full object-cover"
                   fallbackSrc="/placeholder.svg"
                 />

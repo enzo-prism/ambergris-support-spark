@@ -8,11 +8,9 @@ import {
   LayoutList
 } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
-import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
   projectCategories,
@@ -22,7 +20,6 @@ import {
 import {
   trackProjectFilterChange,
   trackProjectListView,
-  trackProjectPagination,
   trackProjectSelect,
   trackProjectViewModeChange,
 } from "@/lib/analytics";
@@ -41,8 +38,6 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
   const isMobile = useIsMobile();
   const [activeView, setActiveView] = useState<"grid" | "list">("grid");
   const [activeTab, setActiveTab] = useState<string>("all");
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const postsPerPage = 6;
   
   useEffect(() => {
     if (isMobile) {
@@ -64,7 +59,6 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
 
     trackProjectFilterChange(value, resultCount);
     setActiveTab(value);
-    setCurrentPage(1);
     if (onTabChange) {
       onTabChange(value);
     }
@@ -78,41 +72,23 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
     [activeTab],
   );
 
-  const indexOfLastPost = currentPage * postsPerPage;
-  const indexOfFirstPost = indexOfLastPost - postsPerPage;
-  const currentPosts = useMemo(
-    () => filteredProjects.slice(indexOfFirstPost, indexOfLastPost),
-    [filteredProjects, indexOfFirstPost, indexOfLastPost],
-  );
-  const totalPages = useMemo(
-    () => Math.ceil(filteredProjects.length / postsPerPage),
-    [filteredProjects.length, postsPerPage],
-  );
   const projectListName =
     activeTab === "all"
       ? "All Projects"
       : `${activeTab.charAt(0).toUpperCase()}${activeTab.slice(1)} Projects`;
-  const projectListId = `projects_${activeTab}_${activeView}_page_${currentPage}`;
-  const projectListKey = currentPosts.map((project) => project.slug).join("|");
+  const projectListId = `projects_${activeTab}_${activeView}_page_1`;
+  const projectListKey = filteredProjects.map((project) => project.slug).join("|");
 
   useEffect(() => {
-    trackProjectListView(currentPosts, {
+    trackProjectListView(filteredProjects, {
       listId: projectListId,
       listName: projectListName,
       source: "projects_page",
-      pageNumber: currentPage,
+      pageNumber: 1,
       viewMode: activeView,
       projectFilter: activeTab,
     });
-  }, [activeTab, activeView, currentPage, currentPosts, projectListId, projectListKey, projectListName]);
-
-  const handlePageChange = (newPage: number) => {
-    if (newPage > 0 && newPage <= totalPages) {
-      trackProjectPagination(newPage, totalPages, activeTab);
-      setCurrentPage(newPage);
-      window.scrollTo({ top: document.getElementById('projects-list')?.offsetTop || 0, behavior: 'smooth' });
-    }
-  };
+  }, [activeTab, activeView, filteredProjects, projectListId, projectListKey, projectListName]);
 
   return (
     <div id="projects-list" className="py-8 md:py-16 bg-gray-50">
@@ -202,10 +178,10 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
         {activeView === "grid" ? (
           <div
             className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 mb-8 md:mb-12"
-            key={`grid-${activeTab}-${currentPage}`}
+            key={`grid-${activeTab}`}
           >
-            {currentPosts.length > 0 ? (
-              currentPosts.map((post, index) => (
+            {filteredProjects.length > 0 ? (
+              filteredProjects.map((post, index) => (
                 <div key={post.slug}>
                   {(() => {
                     const categoryConfig = projectCategoryConfig[post.category];
@@ -233,7 +209,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                         </div>
                       </div>
                       <h3 className="text-lg font-bold text-belize-green mb-2 line-clamp-2">
-                        {post.previewTitle ?? post.title}
+                        {post.title}
                       </h3>
                       <p className="text-sm text-gray-600 mb-4 line-clamp-3">
                         {post.excerpt}
@@ -246,11 +222,11 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                             listId: projectListId,
                             listName: projectListName,
                             source: "projects_page",
-                            index: indexOfFirstPost + index + 1,
+                            index: index + 1,
                           })
                         }
                       >
-                        Read More <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                        Read more<span className="sr-only"> about {post.title}</span> <ArrowRight className="ml-1 h-3.5 w-3.5" />
                       </Link>
                     </CardContent>
                   </Card>
@@ -267,10 +243,10 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
         ) : (
           <div
             className="flex flex-col gap-4 mb-8 md:mb-12"
-            key={`list-${activeTab}-${currentPage}`}
+            key={`list-${activeTab}`}
           >
-            {currentPosts.length > 0 ? (
-              currentPosts.map((post, index) => (
+            {filteredProjects.length > 0 ? (
+              filteredProjects.map((post, index) => (
                 <div key={post.slug}>
                   {(() => {
                     const categoryConfig = projectCategoryConfig[post.category];
@@ -295,7 +271,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                           </span>
                         </div>
                         <h3 className="text-base font-bold text-belize-green mb-1.5">
-                          {post.previewTitle ?? post.title}
+                          {post.title}
                         </h3>
                         <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                           {post.excerpt}
@@ -313,11 +289,11 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                                 listId: projectListId,
                                 listName: projectListName,
                                 source: "projects_page",
-                                index: indexOfFirstPost + index + 1,
+                                index: index + 1,
                               })
                             }
                           >
-                            Read More <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                            Read more<span className="sr-only"> about {post.title}</span> <ArrowRight className="ml-1 h-3.5 w-3.5" />
                           </Link>
                         </div>
                       </div>
@@ -332,51 +308,6 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                 <p className="text-gray-500">No projects found for this category.</p>
               </div>
             )}
-          </div>
-        )}
-        
-        {filteredProjects.length > 0 && totalPages > 1 && (
-          <div className="flex justify-center mt-6">
-            <Pagination>
-              <PaginationContent className="flex-wrap justify-center gap-1">
-                <PaginationItem>
-                  <PaginationPrevious 
-                    className={cn(
-                      "border border-gray-200 h-10 w-auto px-3 text-sm",
-                      currentPage === 1 && "opacity-50 pointer-events-none"
-                    )}
-                    onClick={() => handlePageChange(currentPage - 1)}
-                  />
-                </PaginationItem>
-                
-                {[...Array(totalPages)].map((_, i) => (
-                  <PaginationItem key={i}>
-                    <PaginationLink 
-                      isActive={currentPage === i + 1}
-                      className={cn(
-                        "h-10 w-10 text-sm touch-target",
-                        currentPage === i + 1 
-                          ? "bg-belize-blue text-white border-belize-blue" 
-                          : "border border-gray-200"
-                      )}
-                      onClick={() => handlePageChange(i + 1)}
-                    >
-                      {i + 1}
-                    </PaginationLink>
-                  </PaginationItem>
-                ))}
-                
-                <PaginationItem>
-                  <PaginationNext 
-                    className={cn(
-                      "border border-gray-200 h-10 w-auto px-3 text-sm",
-                      currentPage === totalPages && "opacity-50 pointer-events-none"
-                    )}
-                    onClick={() => handlePageChange(currentPage + 1)}
-                  />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
           </div>
         )}
       </div>

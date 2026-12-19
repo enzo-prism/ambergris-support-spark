@@ -93,7 +93,7 @@ const Footer: React.FC = () => {
               Get Involved
             </h3>
             <p className="text-sm text-gray-600">
-              Your monthly investment goes 100% to programs for Belizean children.
+              Monthly gifts support school supplies, scholarships and eye care in Belize.
             </p>
             <Button asChild variant="belizeGradient" size="sm">
               <Link

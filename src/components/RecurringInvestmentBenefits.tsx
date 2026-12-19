@@ -28,8 +28,8 @@ const RecurringInvestmentBenefits: React.FC = () => {
     },
     {
       icon: Heart,
-      title: "100% Investment Model",
-      description: "Every dollar of your investment goes directly to programs, not administrative costs."
+      title: "Administrative Costs",
+      description: "The owners of Canary Cove cover overhead. Payment processing and transfer fees may apply."
     },
     {
       icon: CreditCard,

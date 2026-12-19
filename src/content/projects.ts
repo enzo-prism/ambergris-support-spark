@@ -31,7 +31,6 @@ export interface ProjectRecord {
   id: number;
   slug: string;
   title: string;
-  previewTitle?: string;
   metaDescription: string;
   author: string;
   date: string;
@@ -79,17 +78,16 @@ export const projects: ProjectRecord[] = [
   {
     id: 1,
     slug: "october-vision-clinic",
-    title: "Stanford Belize Vision Clinic: Transforming Eye Care in San Pedro",
-    previewTitle: "October Vision Clinic is a Huge Success",
+    title: "How San Pedro’s Stanford Belize Vision Clinic Began",
     metaDescription:
-      "Discover how the Stanford Belize Vision Clinic provides free eye screenings and subsidized eyewear through Belize Kids, Stanford, BCVI, and the Lions Club.",
+      "How Belize Kids, Stanford, BCVI and the Lions Club launched an eye clinic in San Pedro in 2017 and brought vision screenings to Ambergris Caye.",
     author: "Rebecca Coutant",
     date: "October 30, 2017",
     category: "healthcare",
     excerpt:
-      "BelizeKids.org, in conjunction with BCVI, the San Pedro Lions Den, and Stanford Medicine, completed another highly successful free clinic for children and adults in San Pedro.",
+      "In 2017, Belize Kids and its partners opened an eye clinic for children and adults at the San Pedro Lions Den on Ambergris Caye.",
     previewExcerpt:
-      "BelizeKids.org, in conjunction with BCVI and the San Pedro Lions Den, just completed another very successful free clinic for San Pedro.",
+      "The San Pedro Lions Den became a place for children and adults to see visiting eye doctors in 2017.",
     featuredRank: 1,
     content: `
       <p>BelizeKids.org, in conjunction with the Belize Council for the Visually Impaired (BCVI), the San Pedro Lions Club, and Stanford University, established the Stanford Belize Vision Clinic (SBVC) in 2017 to address the critical need for accessible vision care on Ambergris Caye.</p>
@@ -125,7 +123,7 @@ export const projects: ProjectRecord[] = [
       </blockquote>
 
       <h3 class="text-xl font-bold text-belize-green mt-6 mb-2">Ongoing Challenges and Future Plans</h3>
-      <p>As the sole eye clinic on Ambergris Caye, when Stanford teams are not present, patients either go without eye care or must travel to the mainland or neighboring countries. To address this gap, SBVC has trained a local ophthalmic technician to perform basic vision screening, first via Zoom and then in person.</p>
+      <p>Between visits, some patients had to travel to the mainland for eye care. To address this gap, SBVC has trained a local ophthalmic technician to perform basic vision screening, first via Zoom and then in person.</p>
 
       <p>Future plans include:</p>
       <ul class="list-disc pl-6 my-3 space-y-1">
@@ -140,13 +138,13 @@ export const projects: ProjectRecord[] = [
       "Partnership between BelizeKids.org, Stanford University, BCVI, and San Pedro Lions Club",
       "Free comprehensive eye examinations for children",
       "Training site for Stanford ophthalmology residents",
-      "Only dedicated eye clinic on Ambergris Caye",
+      "Clinic established in San Pedro in 2017",
     ],
     keyNumbers: [
       { label: "Patients Served (2017)", value: "150+" },
-      { label: "Daily Capacity", value: "30 patients" },
-      { label: "Stanford Medical Teams", value: "Multiple annually" },
-      { label: "Free Services", value: "All children" },
+      { label: "Daily patients in 2017", value: "30 patients" },
+      { label: "Stanford visits by 2020", value: "Multiple annually" },
+      { label: "Free screenings", value: "Children" },
     ],
     references: [
       {
@@ -158,7 +156,7 @@ export const projects: ProjectRecord[] = [
   {
     id: 2,
     slug: "dollar-a-dive-program",
-    title: "Belize Kids is Excited to Announce Our #DollaADive Program",
+    title: "How #DollaADive Supports Children in Belize",
     metaDescription:
       "Dive shops donate $1 per dive to Belize Kids, funding vision care and education programs while supporting local businesses on Ambergris Caye.",
     author: "Rebecca Coutant",
@@ -190,10 +188,7 @@ export const projects: ProjectRecord[] = [
   {
     id: 3,
     slug: "second-vision-screening-machine",
-    title:
-      "Belize Kids.Org Donates a Second Vision Screening Machine To San Pedro's Lions Club",
-    previewTitle:
-      "Belize Kids.Org Donates a Second Vision Screening Machine",
+    title: "A Second Vision Screener for San Pedro Lions Club",
     metaDescription:
       "Belize Kids donated a second Plus Optix screener to the San Pedro Lions Club, expanding fast, accurate vision checks for children.",
     author: "Rebecca Coutant",
@@ -225,8 +220,7 @@ export const projects: ProjectRecord[] = [
   {
     id: 4,
     slug: "camp-basil-jones",
-    title:
-      "Belize Kids.Org and Finn & Martini Sponsor Week Four of Camp Basil Jones on North Ambergris Caye",
+    title: "Reef Education at Camp Basil Jones, Ambergris Caye",
     metaDescription:
       "A week of Camp Basil Jones delivered reef education, conservation lessons, and teamwork for Belizean kids through Belize Kids and Finn & Martini.",
     author: "Rebecca Coutant",
@@ -256,8 +250,7 @@ export const projects: ProjectRecord[] = [
   {
     id: 5,
     slug: "eye-screening-equipment",
-    title:
-      "Belize Kids.Org Donates Eye Screening Equipment to the Lions' Den in San Pedro",
+    title: "Eye Screening Equipment for San Pedro Students",
     metaDescription:
       "A new Plus Optix device helps the Lions' Den screen hundreds of children in San Pedro for vision issues and early treatment.",
     author: "Rebecca Coutant",
@@ -286,8 +279,7 @@ export const projects: ProjectRecord[] = [
   {
     id: 6,
     slug: "fundraising-camp-basil-jones",
-    title:
-      "Belize Kids.Org and Finn & Martini Raise Money for Ambergris Caye's Camp Basil Jones",
+    title: "Raising Funds for Camp Basil Jones in Belize",
     metaDescription:
       "Community fundraising sponsored Camp Basil Jones, bringing environmental education, snorkeling trips, and creative activities to Belizean youth.",
     author: "Rebecca Coutant",
@@ -315,20 +307,18 @@ export const projects: ProjectRecord[] = [
   {
     id: 7,
     slug: "sprc-primary-school",
-    title:
-      "Working with SPRC Primary, San Pedro, Belize's Largest Public School",
+    title: "San Pedro Roman Catholic Primary School in Belize",
     metaDescription:
-      "Belize Kids supports SPRC Primary with classroom improvements and resources for more than 700 students in San Pedro.",
+      "See how Belize Kids helped San Pedro Roman Catholic Primary School on Ambergris Caye with classroom furniture, building repairs and books for its reading program.",
     author: "Rebecca Coutant",
     date: "June 14, 2022",
     category: "education",
     excerpt:
       "Belize Kids partnered with San Pedro Roman Catholic Primary School to improve classrooms, add resources, and support more than 700 students.",
     content: `
-      <p>San Pedro Roman Catholic Primary School is the largest on the island with over 700 kids ranging from Kindergarten to Standard 6 (or the US equivalent of 8th grade). To say that the school is 'bursting at the seams' is an understatement.</p>
-      <p>Belize Kids.org has been working closely with the school to address some of their most pressing needs, including infrastructure improvements and educational resources.</p>
-      <p>Our recent initiatives include providing new classroom furniture, supporting their reading program with new books, and funding structural improvements to ensure a safe learning environment for all students.</p>
-      <p>We are committed to continuing our support of SPRC Primary and other schools in Belize, as we believe that education is the foundation for a bright future.</p>
+      <p>In 2022, San Pedro Roman Catholic Primary School (SPRC) served more than 700 children on Ambergris Caye, Belize. Its students ranged from kindergarten through Standard 6.</p>
+      <h2 class="text-xl font-bold text-belize-green mt-6 mb-2">How did Belize Kids help the school?</h2>
+      <p>Belize Kids provided classroom furniture, bought books for the reading program and funded improvements to the school building. The project covered eight classrooms and more than 500 books.</p>
     `,
     highlights: [
       "Infrastructure improvements",
@@ -345,8 +335,7 @@ export const projects: ProjectRecord[] = [
   {
     id: 8,
     slug: "equipment-donation-hol-chan",
-    title:
-      "Canary Cove Donates Equipment to San Pedro Tour Guide Association & Hol Chan Marine Reserve",
+    title: "Protecting Hol Chan Marine Reserve with Mooring Buoys",
     metaDescription:
       "Canary Cove donated 20 mooring buoys to protect Hol Chan Marine Reserve and support San Pedro tour guides.",
     author: "Rebecca Coutant",

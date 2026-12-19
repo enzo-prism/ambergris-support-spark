@@ -1,21 +1,25 @@
 # Belize Kids
 
-Belize Kids is a nonprofit supporting children in Belize through transparent investments in healthcare, education, and community development.
+> Belize Kids is a US nonprofit supporting education and eye care for children in Belize.
 
-Primary website: https://www.belizekids.org
-Key routes:
-- /
-- /projects
-- /leadership
-- /doctors
-- /monthly-investment
-- /privacy
-- /terms
-- /projects/october-vision-clinic
-- /projects/dollar-a-dive-program
-- /projects/second-vision-screening-machine
-- /projects/camp-basil-jones
-- /projects/eye-screening-equipment
-- /projects/fundraising-camp-basil-jones
-- /projects/sprc-primary-school
-- /projects/equipment-donation-hol-chan
+- [Belize Kids](https://www.belizekids.org/): Scholarships, school supplies, community programs and ways to help.
+- [Stanford Belize Vision Clinic](https://www.belizekids.org/doctors): Check this page for confirmed visit dates and the clinic location in San Pedro. Project stories describe past visits.
+- [Leadership](https://www.belizekids.org/leadership): Co-founders, board members and local team.
+- [Monthly giving](https://www.belizekids.org/monthly-investment): Mailing instructions and a form to express interest. The form does not take payment.
+- [Contact](https://www.belizekids.org/#contact): Ask Belize Kids about visits, donations or volunteering.
+
+## [Project stories](https://www.belizekids.org/projects)
+
+- [How San Pedro’s Stanford Belize Vision Clinic Began](https://www.belizekids.org/projects/october-vision-clinic) — October 30, 2017
+- [How #DollaADive Supports Children in Belize](https://www.belizekids.org/projects/dollar-a-dive-program) — November 22, 2022
+- [A Second Vision Screener for San Pedro Lions Club](https://www.belizekids.org/projects/second-vision-screening-machine) — August 27, 2022
+- [Reef Education at Camp Basil Jones, Ambergris Caye](https://www.belizekids.org/projects/camp-basil-jones) — August 7, 2022
+- [Eye Screening Equipment for San Pedro Students](https://www.belizekids.org/projects/eye-screening-equipment) — July 20, 2022
+- [Raising Funds for Camp Basil Jones in Belize](https://www.belizekids.org/projects/fundraising-camp-basil-jones) — July 9, 2022
+- [San Pedro Roman Catholic Primary School in Belize](https://www.belizekids.org/projects/sprc-primary-school) — June 14, 2022
+- [Protecting Hol Chan Marine Reserve with Mooring Buoys](https://www.belizekids.org/projects/equipment-donation-hol-chan) — October 1, 2021
+
+## Policies
+
+- [Privacy](https://www.belizekids.org/privacy)
+- [Terms](https://www.belizekids.org/terms)

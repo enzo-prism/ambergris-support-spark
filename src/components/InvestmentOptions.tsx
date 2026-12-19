@@ -20,10 +20,10 @@ const InvestmentOptions: React.FC = () => {
             Investment Options
           </Badge>
           <h2 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">
-            Invest in Belize's Future
+            How can I donate to Belize Kids?
           </h2>
           <p className="text-lg text-gray-700">
-            Your investment helps us support children in Belize. 100% of your contribution goes directly to our programs.
+            Mail a check to Belize Kids or contact our team about monthly giving. Donations help fund school supplies, scholarships and eye care.
           </p>
         </div>
 

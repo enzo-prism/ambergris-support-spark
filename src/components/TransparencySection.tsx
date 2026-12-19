@@ -105,15 +105,13 @@ const TransparencySection: React.FC = () => {
             <TabsContent value="promise" className="p-4 sm:p-6 md:p-10 mt-0">
               <div className="grid md:grid-cols-2 gap-8 md:gap-10">
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-bold mb-4">100% Donation Model</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold mb-4">How much of my gift supports projects?</h3>
                   <p className="text-gray-700 mb-6">
-                    All administrative costs are covered by the owners of Canary Cove, 
-                    ensuring that <span className="font-bold text-belize-green">100% of your donation</span> goes directly 
-                    to programs benefiting children in Belize.
+                    The owners of Canary Cove cover administrative costs. Belize Kids uses the money
+                    remaining after any payment and transfer fees for its programs.
                   </p>
                   <p className="text-gray-700 mb-8">
-                    This means your entire contribution – every cent – goes toward making a real 
-                    difference in a child's life, not to overhead or administrative expenses.
+                    For example, if both fees are calculated on a $100 gift, they total $6.40, leaving $93.60 for projects.
                   </p>
                   <div className="space-y-4">
                     <div className="flex items-start gap-3">
@@ -131,7 +129,7 @@ const TransparencySection: React.FC = () => {
                   </div>
                 </div>
                 <div className="bg-belize-light p-4 sm:p-6 rounded-lg relative">
-                  <div className="absolute top-3 right-3 bg-white text-xs font-medium text-belize-green px-2 py-1 rounded-full">
+                  <div className="inline-block mb-2 bg-white text-xs font-medium text-belize-green px-2 py-1 rounded-full">
                     Fully Transparent
                   </div>
                   <h4 className="font-bold text-lg mb-2">Our Only Expenses</h4>
@@ -160,7 +158,7 @@ const TransparencySection: React.FC = () => {
                   </div>
                   <div className="mt-6 text-center">
                     <p className="text-sm text-gray-600 italic mb-2">All other overhead is underwritten by our founding partners</p>
-                    <p className="font-medium text-belize-green">93.6% of every dollar directly funds our projects</p>
+                    <p className="font-medium text-belize-green">Fees depend on how funds are sent.</p>
                   </div>
                 </div>
               </div>

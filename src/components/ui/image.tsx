@@ -67,7 +67,7 @@ const Image = React.forwardRef<HTMLImageElement, ImageProps>(
     
     return (
       <img
-        className={cn(hasError ? fallbackClassName : className)}
+        className={cn(className, hasError && fallbackClassName)}
         ref={ref}
         src={finalSrc}
         alt={alt || ""}

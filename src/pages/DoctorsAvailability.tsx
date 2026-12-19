@@ -3,6 +3,7 @@ import React from "react";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Link } from "react-router-dom";
 import { Calendar } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import ClinicLocation from "@/components/doctors/ClinicLocation";
@@ -12,10 +13,11 @@ import {
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { buildSiteUrl, SITE_OG_IMAGE_URL } from "@/lib/site";
+import { buildSiteUrl, organization, SITE_OG_IMAGE_URL } from "@/lib/site";
+
+const description = "Find the Stanford Belize Vision Clinic at the Lions Den in San Pedro, Ambergris Caye. Check for visiting eye doctor dates and ask Belize Kids about the next visit.";
 
 const DoctorsAvailability: React.FC = () => {
   const doctorSchedules: {
@@ -28,14 +30,34 @@ const DoctorsAvailability: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       <Helmet>
-        <title>Stanford Belize Vision Clinic Updates | San Pedro, Belize</title>
-        <meta name="description" content="Find clinic information and upcoming doctor visit updates for the Stanford Belize Vision Clinic in San Pedro, Ambergris Caye." />
-        <meta property="og:title" content="Stanford Belize Vision Clinic Updates | San Pedro, Belize" />
-        <meta property="og:description" content="Find clinic information and upcoming doctor visit updates for the Stanford Belize Vision Clinic in San Pedro, Ambergris Caye." />
+        <title>Stanford Belize Vision Clinic | San Pedro Eye Clinic Visits</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content="Stanford Belize Vision Clinic | San Pedro Eye Clinic Visits" />
+        <meta property="og:url" content={buildSiteUrl("/doctors")} />
+        <meta property="og:description" content={description} />
         <meta property="og:image" content={SITE_OG_IMAGE_URL} />
         <meta property="og:type" content="website" />
-        <meta name="keywords" content="eye care Belize, free eye exams, Stanford vision clinic, San Pedro ophthalmologist, children eye care, Ambergris Caye medical services" />
         <link rel="canonical" href={buildSiteUrl("/doctors")} />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Stanford Belize Vision Clinic",
+            url: buildSiteUrl("/doctors"),
+            publisher: organization,
+            mainEntity: {
+              "@type": "MedicalClinic",
+              "@id": buildSiteUrl("/doctors#clinic"),
+              name: "Stanford Belize Vision Clinic",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Second floor, San Pedro Lions Den, Barrier Reef Drive",
+                addressLocality: "San Pedro",
+                addressCountry: "BZ",
+              },
+            },
+          })}
+        </script>
       </Helmet>
       
       <Navbar />
@@ -47,19 +69,20 @@ const DoctorsAvailability: React.FC = () => {
               Stanford Belize Vision Clinic
             </h1>
             <p className="text-gray-600 text-sm md:text-base">
-              Clinic information and visiting doctor updates for San Pedro, Ambergris Caye, Belize
+              Visiting eye doctors see children and adults in San Pedro, Ambergris Caye, Belize.
+              The clinic runs on scheduled visits. Check for confirmed dates before you travel.
             </p>
           </div>
 
           <div className="mb-12">
             <Card className="mb-8">
               <CardHeader className="pb-2">
-                <CardTitle className="text-xl md:text-2xl flex items-center gap-2">
+                <h2 className="text-xl md:text-2xl font-semibold flex items-center gap-2">
                   <Calendar className="h-5 w-5 text-belize-green" />
-                  Visiting Doctor Updates
-                </CardTitle>
+                  When is the next eye clinic in San Pedro?
+                </h2>
                 <CardDescription>
-                  We share confirmed clinic visit information here when upcoming schedules are available.
+                  Belize Kids posts dates here once the visiting team confirms its schedule.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -79,7 +102,7 @@ const DoctorsAvailability: React.FC = () => {
                       <Calendar className="h-4 w-4 text-belize-green" />
                       <AlertTitle className="text-belize-green">No clinic dates posted yet</AlertTitle>
                       <AlertDescription className="text-sm text-gray-600">
-                        Confirmed Stanford Belize Vision Clinic visit dates will appear here. Check back soon, or contact us if you need the latest schedule.
+                        Check back before making travel plans.
                       </AlertDescription>
                     </Alert>
                   )}
@@ -87,7 +110,8 @@ const DoctorsAvailability: React.FC = () => {
               </CardContent>
               <CardFooter className="flex justify-center pt-2 pb-4">
                 <p className="text-center text-sm text-gray-600 max-w-md">
-                  This page is for clinic information and schedule updates. Please check back for confirmed future visits.
+                  <Link className="font-semibold text-belize-green underline" to="/#contact">Ask Belize Kids about the next visit</Link>.
+                  Include “San Pedro eye clinic” in your inquiry.
                 </p>
               </CardFooter>
             </Card>
@@ -95,14 +119,28 @@ const DoctorsAvailability: React.FC = () => {
 
           <div className="text-center mb-4">
             <h2 className="text-lg md:text-xl font-semibold text-belize-green mb-2">
-              Clinic Location
+              Where is the clinic?
             </h2>
             <p className="text-gray-600 mb-4">
-              San Pedro, Ambergris Caye, Belize<br />
-              Next to the San Pedro Roman Catholic School
+              The clinic is on the second floor of the San Pedro Lions Den on Barrier Reef Drive,
+              next to San Pedro Roman Catholic School in San Pedro, Ambergris Caye, Belize.
             </p>
             <ClinicLocation />
           </div>
+
+          <section className="mb-8 text-gray-700">
+            <h2 className="mb-2 text-xl font-semibold text-belize-green">What eye care has the clinic provided?</h2>
+            <p>
+              Past visits have included free eye screenings for children and subsidized glasses for families.
+              Ask about services and fees for the next visit. Belize Kids works with Stanford Medicine,
+              the Belize Council for the Visually Impaired and the San Pedro Lions Club.
+            </p>
+            <p className="mt-3">
+              <Link className="text-belize-green underline" to="/projects/october-vision-clinic">How the clinic began in 2017</Link>
+              {" · "}
+              <Link className="text-belize-green underline" to="/projects/second-vision-screening-machine">Vision screening equipment for San Pedro</Link>
+            </p>
+          </section>
 
           <div className="flex justify-center">
             <Image 

@@ -9,18 +9,20 @@ import MembershipForm from "@/components/MembershipForm";
 import RecurringInvestmentBenefits from "@/components/RecurringInvestmentBenefits";
 import { buildSiteUrl, SITE_OG_IMAGE_URL } from "@/lib/site";
 
+const description = "Support school supplies, scholarships and eye care in Belize. Find mailing instructions or ask about monthly giving. The interest form collects no payment.";
+
 const Membership: React.FC = () => {
   return (
     <>
       <Helmet>
-        <title>Monthly Investment Program - Support Children in Belize | BelizeKIDS.ORG</title>
-        <meta name="description" content="Join our monthly investment program starting at $20/month to create lasting change for children in Belize. Support healthcare, education, and community development with complete transparency and regular impact updates." />
-        <meta property="og:title" content="Monthly Investment Program - Support Children in Belize | BelizeKIDS.ORG" />
-        <meta property="og:description" content="Join our monthly investment program starting at $20/month to create lasting change for children in Belize. Support healthcare, education, and community development with complete transparency and regular impact updates." />
+        <title>Monthly Donations for Children in Belize | Belize Kids</title>
+        <meta name="description" content={description} />
+        <meta property="og:title" content="Monthly Donations for Children in Belize | Belize Kids" />
+        <meta property="og:url" content={buildSiteUrl("/monthly-investment")} />
+        <meta property="og:description" content={description} />
         <meta property="og:image" content={SITE_OG_IMAGE_URL} />
         <meta property="og:type" content="website" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="keywords" content="Belize children charity, monthly donation, recurring giving, child welfare Belize, education support, healthcare programs, community development" />
         <link rel="canonical" href={buildSiteUrl("/monthly-investment")} />
       </Helmet>
       

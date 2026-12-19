@@ -13,7 +13,8 @@ import ProjectInternalLinks from "@/components/ProjectInternalLinks";
 import ProjectSEOContent from "@/components/ProjectSEOContent";
 import SEOBreadcrumbs from "@/components/SEOBreadcrumbs";
 import { projectCategoryConfig, projects, getProjectBySlug } from "@/content/projects";
-import { buildSiteUrl, SITE_DESCRIPTION, SITE_NAME, SITE_OG_IMAGE, SITE_OG_IMAGE_URL } from "@/lib/site";
+import { generateBreadcrumbSchema, generateProjectStructuredData } from "@/utils/seo";
+import { buildSiteUrl, SITE_NAME, SITE_OG_IMAGE_URL } from "@/lib/site";
 import {
   trackDonateClick,
   trackInvestmentClick,
@@ -39,110 +40,38 @@ const ProjectDetail: React.FC = () => {
 
   const categoryConfig = projectCategoryConfig[project.category];
   const CategoryIcon = categoryConfig.icon;
-  const parsedPublishedDate = Date.parse(project.date);
-  const publishedDate = Number.isNaN(parsedPublishedDate)
-    ? project.date
-    : new Date(parsedPublishedDate).toISOString().slice(0, 10);
+  const article = generateProjectStructuredData(project);
+  const canonical = article.mainEntityOfPage;
+  const publishedDate = article.datePublished;
+  const pageTitle = `${project.title} | ${SITE_NAME}`;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-gray-50">
       <Helmet>
-        <title>{project.title} | {project.category} | {SITE_NAME}</title>
-        <meta
-          name="description"
-          content={
-            project.metaDescription ||
-            `${project.title} - ${project.highlights.join(", ")}. Transparent ${project.category} initiatives improving children's lives in Belize.`
-          }
-        />
-        <meta property="og:title" content={`${project.title} | ${SITE_NAME}`} />
-        <meta
-          property="og:description"
-          content={
-            project.metaDescription ||
-            `${project.title} - ${project.highlights.join(", ")}. Transparent ${project.category} initiatives improving children's lives in Belize.`
-          }
-        />
+        <title>{pageTitle}</title>
+        <meta name="description" content={project.metaDescription} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={project.metaDescription} />
+        <meta property="og:url" content={canonical} />
         <meta property="og:type" content="article" />
         <meta property="og:image" content={SITE_OG_IMAGE_URL} />
         <meta name="article:published_time" content={publishedDate} />
         <meta name="article:author" content={project.author} />
         <meta name="article:section" content={project.category} />
-        <meta
-          name="keywords"
-          content={`${project.category} Belize, children charity ${project.category}, Belize Kids ${project.category}, ${project.title}, ${project.highlights.join(", ")}`}
-        />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={buildSiteUrl(`/projects/${project.slug}`)} />
+        <link rel="canonical" href={canonical} />
 
-        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">{JSON.stringify(article)}</script>
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": project.title,
-            "description": `${project.highlights.join(", ")}. Transparent ${project.category} initiatives improving children's lives in Belize.`,
-            "author": {
-              "@type": "Organization",
-              "name": SITE_NAME,
-              "url": buildSiteUrl("/")
-            },
-            "publisher": {
-              "@type": "Organization", 
-              "name": SITE_NAME,
-              "logo": {
-                "@type": "ImageObject",
-                "url": buildSiteUrl(SITE_OG_IMAGE)
-              }
-            },
-            "datePublished": publishedDate,
-            "dateModified": publishedDate,
-            "mainEntityOfPage": {
-              "@type": "WebPage",
-              "@id": buildSiteUrl(`/projects/${project.slug}`)
-            },
-            "articleSection": project.category,
-            "keywords": `${project.category} Belize, children charity ${project.category}, Belize Kids ${project.category}`,
-            "about": {
-              "@type": "Organization",
-              "name": SITE_NAME,
-              "description": SITE_DESCRIPTION
-            }
-          })}
-        </script>
-        
-        {/* Breadcrumb Schema */}
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": buildSiteUrl("/")
-              },
-              {
-                "@type": "ListItem", 
-                "position": 2,
-                "name": "Projects",
-                "item": buildSiteUrl("/projects")
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "name": project.title,
-                "item": buildSiteUrl(`/projects/${project.slug}`)
-              }
-            ]
-          })}
+          {JSON.stringify(generateBreadcrumbSchema([
+            { name: "Home", url: buildSiteUrl() },
+            { name: "Projects", url: buildSiteUrl("/projects") },
+            { name: project.title, url: canonical },
+          ]))}
         </script>
       </Helmet>
       <Navbar />
       
-      <div className="bg-belize-light pt-24 pb-8 md:pb-12">
+      <header className="bg-belize-light pt-24 pb-8 md:pb-12">
         <div className="container-custom">
           <div className="flex flex-col space-y-4">
             <SEOBreadcrumbs
@@ -165,7 +94,7 @@ const ProjectDetail: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center text-gray-600 mb-6 gap-3 sm:gap-6">
                   <div className="flex items-center gap-2">
                     <Calendar className="h-5 w-5 text-belize-coral" />
-                    <span>{project?.date}</span>
+                    <time dateTime={publishedDate}>{project.date}</time>
                   </div>
                   <div className="flex items-center gap-2">
                     <User className="h-5 w-5 text-belize-coral" />
@@ -182,19 +111,23 @@ const ProjectDetail: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
-      
-      <div className="py-8 md:py-12">
+      </header>
+
+      <main className="py-8 md:py-12">
         <div className="container-custom">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="md:col-span-2">
               <Card className="shadow-md border-t-4 border-t-belize-green overflow-hidden">
                 <CardContent className="p-6 md:p-8">
-                  <ProjectSEOContent 
-                    content={project.content}
-                    title={project.title}
-                    category={project.category}
-                  />
+                  {project.category === "healthcare" && (
+                    <p className="mb-6 rounded-lg bg-belize-light p-4 text-gray-800">
+                      Looking for an eye exam in San Pedro?{" "}
+                      <Link to="/doctors" className="font-semibold text-belize-green underline">
+                        Check visiting doctor dates and clinic directions
+                      </Link>.
+                    </p>
+                  )}
+                  <ProjectSEOContent content={project.content} />
                 </CardContent>
               </Card>
 
@@ -343,21 +276,16 @@ const ProjectDetail: React.FC = () => {
               <h3 className="text-xl font-bold mb-4 text-belize-green">Help Support Our Work</h3>
               <p className="mb-6 text-gray-700">Your donations help improve children’s lives in Belize through education, healthcare, and environmental programs.</p>
               <Button 
+                asChild
                 variant="belizeCoral"
                 onClick={() => {
                   trackDonateClick("project_detail", "donate_section", {
                     project_slug: project.slug,
                     project_category: project.category,
                   });
-                  const donateElement = document.getElementById("donate");
-                  if (donateElement) {
-                    donateElement.scrollIntoView({ behavior: "smooth" });
-                  } else {
-                    window.location.href = "/#donate";
-                  }
                 }}
               >
-                Donate Now
+                <Link to="/#donate">Ways to Donate</Link>
               </Button>
             </div>
             
@@ -365,22 +293,21 @@ const ProjectDetail: React.FC = () => {
               <h3 className="text-xl font-bold mb-4 text-belize-green">Get Involved</h3>
               <p className="mb-6 text-gray-700">Join our mission to create a better future for the children of Belize. Volunteer, donate, or spread the word about our initiatives.</p>
               <Button 
+                asChild
                 variant="outlineBlue"
                 onClick={() => {
                   trackInvestmentClick("project_detail", "monthly_investment", {
                     project_slug: project.slug,
                     project_category: project.category,
                   });
-                  window.location.href = "/monthly-investment";
                 }}
               >
-                Start Monthly Investment
+                <Link to="/monthly-investment">Explore Monthly Giving</Link>
               </Button>
             </div>
           </div>
         </div>
-      </div>
-      
+      </main>
       <Footer />
     </div>
   );

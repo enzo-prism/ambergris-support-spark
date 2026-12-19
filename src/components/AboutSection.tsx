@@ -10,8 +10,8 @@ import { trackInvestmentClick } from "@/lib/analytics";
 const AboutSection: React.FC = () => {
   const features = [{
     icon: <HeartHandshake className="h-6 w-6 text-belize-green" />,
-    title: "100% Investment Model",
-    description: "All administrative costs are covered by the owners of Canary Cove, ensuring 100% of investments directly support children."
+    title: "Who covers overhead?",
+    description: "The owners of Canary Cove cover administrative costs. Card processing and money transfers can still incur fees."
   }, {
     icon: <Globe className="h-6 w-6 text-belize-green" />,
     title: "Strategic Partnerships",
@@ -40,9 +40,9 @@ const AboutSection: React.FC = () => {
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mb-10 text-center md:mb-16">
           <span className="section-eyebrow mb-4">Our Mission</span>
-          <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">About Belize Kids</h2>
+          <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">What is Belize Kids?</h2>
           <p className="mx-auto max-w-3xl text-base text-gray-600 md:text-lg">
-            Founded by Don Listwin, Belize Kids is dedicated to improving the lives of children in Belize through strategic investments in healthcare, education, and community infrastructure.
+            Belize Kids is a US nonprofit founded by Don Listwin and Hilary Valentine. We work with schools and community groups in Belize to fund scholarships, improve classrooms and bring eye care to families.
           </p>
         </Reveal>
 

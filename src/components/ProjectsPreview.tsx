@@ -68,7 +68,7 @@ const ProjectsPreview: React.FC = () => {
                       </div>
                     </div>
                     <h3 className="mb-2 text-xl font-bold text-belize-blue">
-                      {post.previewTitle ?? post.title}
+                      {post.title}
                     </h3>
                     <p className="mb-4 line-clamp-3 text-sm text-gray-700">
                       {post.previewExcerpt ?? post.excerpt}
@@ -85,7 +85,7 @@ const ProjectsPreview: React.FC = () => {
                         })
                       }
                     >
-                      Read More <ArrowRight className="ml-1 h-3 w-3" />
+                      Read more<span className="sr-only"> about {post.title}</span> <ArrowRight className="ml-1 h-3 w-3" />
                     </Link>
                   </CardContent>
                 </Card>
