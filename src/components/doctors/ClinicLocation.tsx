@@ -56,13 +56,13 @@ const ClinicLocation: React.FC<ClinicLocationProps> = ({ minimal = false }) => {
           <ExternalLink className="h-4 w-4 ml-2" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
+      <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] rounded-xl p-4 sm:max-w-md sm:p-6">
+        <DialogHeader className="pr-7">
           <DialogTitle>Stanford Belize Vision Clinic</DialogTitle>
           <DialogDescription>Located in the heart of San Pedro</DialogDescription>
         </DialogHeader>
         
-        <div className="space-y-4">
+        <div className="space-y-4 overflow-y-auto">
           <div className="bg-slate-50 p-3 rounded-md">
             <p className="text-sm font-medium mb-1">Address:</p>
             <p className="text-sm text-gray-700">{address}</p>
@@ -85,18 +85,16 @@ const ClinicLocation: React.FC<ClinicLocationProps> = ({ minimal = false }) => {
               </Badge>
             </div>
           </div>
-
-          <div className="mt-4">
-            <Button 
-              variant="belizeBlue"
-              className="w-full"
-              onClick={() => openMap("dialog_button")}
-            >
-              <MapPin className="h-4 w-4 mr-2" />
-              Open in Maps
-            </Button>
-          </div>
         </div>
+
+        <Button
+          variant="belizeBlue"
+          className="w-full"
+          onClick={() => openMap("dialog_button")}
+        >
+          <MapPin className="h-4 w-4 mr-2" />
+          Open in Maps
+        </Button>
       </DialogContent>
     </Dialog>
   );

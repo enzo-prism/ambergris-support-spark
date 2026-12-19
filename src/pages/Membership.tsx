@@ -30,9 +30,9 @@ const Membership: React.FC = () => {
         <Navbar />
         <main className="flex-grow">
           <RecurringInvestmentHero />
-          <RecurringInvestmentBenefits />
           <InvestmentForm />
           <MembershipForm />
+          <RecurringInvestmentBenefits />
         </main>
         <Footer />
       </div>

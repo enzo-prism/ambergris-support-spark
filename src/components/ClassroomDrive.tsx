@@ -39,22 +39,22 @@ const ClassroomDrive: React.FC = () => {
           </p>
         </Reveal>
 
-        <div className="grid items-start gap-8 md:grid-cols-12">
+        <div className="grid items-start gap-8 lg:grid-cols-12">
           {/* Left Content */}
-          <Reveal className="md:col-span-7">
+          <Reveal className="lg:col-span-7">
             <Card className="overflow-hidden border-none shadow-soft">
               <CardContent className="p-0">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                   <div className="relative h-56 md:h-72">
                     <Image 
-                      src="https://imgur.com/IJKaTAA" 
+                      src="/images/classroom-interior.webp"
                       alt="New Horizon School in Belize" 
                       className="absolute inset-0 h-full w-full object-cover"
                     />
                   </div>
                   <div className="relative h-56 md:h-72">
                     <Image 
-                      src="https://imgur.com/44skZfu" 
+                      src="/images/school-building.webp"
                       alt="School Construction in Belize" 
                       className="absolute inset-0 h-full w-full object-cover"
                     />
@@ -87,7 +87,7 @@ const ClassroomDrive: React.FC = () => {
           </Reveal>
 
           {/* Right Content */}
-          <Reveal className="md:col-span-5" delay={120}>
+          <Reveal className="lg:col-span-5" delay={120}>
             <Card className="h-full overflow-hidden border-none shadow-soft">
               <div className="bg-gradient-to-r from-belize-green to-belize-blue p-6">
                 <h3 className="text-2xl font-bold text-white flex items-center gap-2">
@@ -95,7 +95,7 @@ const ClassroomDrive: React.FC = () => {
                   Classroom Fundraiser
                 </h3>
               </div>
-              <CardContent className="p-6">
+              <CardContent className="p-4 sm:p-6">
                 <div className="mb-6">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="font-medium text-gray-700">Raised</span>
@@ -112,10 +112,10 @@ const ClassroomDrive: React.FC = () => {
                       aria-label={`Classroom fundraiser ${fundedPercent}% funded`}
                     />
                   </div>
-                  <div className="mt-2 flex flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                     <span className="font-medium text-gray-700">Goal ${GOAL_USD.toLocaleString()}</span>
                     {goalMet && (
-                      <Badge variant="default" className="whitespace-nowrap bg-belize-green text-white">
+                      <Badge variant="default" className="bg-belize-green text-white">
                         Goal reached · {fundedPercent}% funded
                       </Badge>
                     )}

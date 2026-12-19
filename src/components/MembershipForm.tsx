@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { showFormError } from "@/lib/showFormError";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -42,9 +43,8 @@ const RequiredMark: React.FC = () => (
   <span aria-hidden="true" className="text-destructive"> *</span>
 );
 
-// Centers the icon on the input: label (14px) + gap (8px) + half input (20px).
 const ICON_CLASS =
-  "pointer-events-none absolute left-3 top-[42px] h-4 w-4 -translate-y-1/2 text-gray-400";
+  "pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500";
 
 const MembershipForm: React.FC = () => {
   const { toast } = useToast();
@@ -104,7 +104,7 @@ const MembershipForm: React.FC = () => {
         try { trackMembershipFormSubmitted(); } catch { /* optional analytics */ }
       } else {
         setSubmitError(result.status === "unconfigured"
-          ? "Online signup is unavailable. Please use the contact form below to ask about monthly giving."
+          ? "Online signup is unavailable. Please use our contact form to ask about monthly giving."
           : result.message);
       }
     } finally {
@@ -114,9 +114,9 @@ const MembershipForm: React.FC = () => {
   };
 
   return (
-    <section id="membership-form" className="py-16 bg-white scroll-mt-20">
+    <section id="membership-form" className="py-10 bg-white scroll-mt-20">
       <div className="container-custom">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div className="text-center mb-8">
             <Badge variant="blue" className="mb-4 gap-2 px-4 py-2 text-sm font-semibold">
               <Users className="h-5 w-5" aria-hidden="true" />
@@ -126,9 +126,9 @@ const MembershipForm: React.FC = () => {
           </div>
           
           <div className="bg-white rounded-xl shadow-xl overflow-hidden">
-            <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="bg-belize-blue p-8 text-white">
-                <h2 className="mb-4 text-2xl font-bold text-white">Member Benefits</h2>
+            <div className="grid grid-cols-1 md:grid-cols-[2fr_3fr]">
+              <div className="hidden bg-belize-blue p-6 text-white md:block lg:p-8">
+                <h3 className="mb-4 text-2xl font-bold text-white">Member Benefits</h3>
                 <p className="mb-6">Your monthly membership includes:</p>
                 
                 <ul className="space-y-4">
@@ -177,8 +177,8 @@ const MembershipForm: React.FC = () => {
                 </div>
               </div>
               
-              <div className="p-8">
-                <h3 className="text-xl font-bold text-belize-blue mb-6">Start Your Membership</h3>
+              <div className="p-5 sm:p-8">
+                <h3 className="text-xl font-bold text-belize-blue mb-6">Ask About Monthly Giving</h3>
                 
                 {submitted ? (
                   <div role="status" className="flex flex-col items-center justify-center py-12 text-center">
@@ -202,7 +202,7 @@ const MembershipForm: React.FC = () => {
                   </div>
                 ) : (
                 <Form {...form}>
-                  <form aria-label="Monthly membership interest" aria-busy={submitting} onFocus={markStarted} onSubmit={form.handleSubmit(onSubmit)} noValidate className="space-y-4">
+                  <form aria-label="Monthly membership interest" aria-busy={submitting} onFocus={markStarted} onSubmit={form.handleSubmit(onSubmit, showFormError)} noValidate className="space-y-4">
                     {submitError && (
                       <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
                         <p>{submitError}</p>
@@ -212,24 +212,26 @@ const MembershipForm: React.FC = () => {
                     {!isConfigured && !submitError && (
                       <p className="text-sm text-gray-600">Online signup is unavailable. Please <a href="/#contact" className="underline">contact us about monthly giving</a>.</p>
                     )}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <FormField
                         control={form.control}
                         name="firstName"
                         render={({ field }) => (
-                          <FormItem className="relative">
-                            <User className={ICON_CLASS} aria-hidden="true" />
+                          <FormItem>
                             <FormLabel>First Name<RequiredMark /></FormLabel>
-                            <FormControl>
-                              <Input
-                                className="pl-10"
-                                placeholder="First name"
-                                autoComplete="given-name"
-                                maxLength={100}
-                                aria-required="true"
-                                {...field}
-                              />
-                            </FormControl>
+                            <div className="relative">
+                              <User className={ICON_CLASS} aria-hidden="true" />
+                              <FormControl>
+                                <Input
+                                  className="pl-10"
+                                  placeholder="First name"
+                                  autoComplete="given-name"
+                                  maxLength={100}
+                                  aria-required="true"
+                                  {...field}
+                                />
+                              </FormControl>
+                            </div>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -239,19 +241,21 @@ const MembershipForm: React.FC = () => {
                         control={form.control}
                         name="lastName"
                         render={({ field }) => (
-                          <FormItem className="relative">
-                            <User className={ICON_CLASS} aria-hidden="true" />
+                          <FormItem>
                             <FormLabel>Last Name<RequiredMark /></FormLabel>
-                            <FormControl>
-                              <Input
-                                className="pl-10"
-                                placeholder="Last name"
-                                autoComplete="family-name"
-                                maxLength={100}
-                                aria-required="true"
-                                {...field}
-                              />
-                            </FormControl>
+                            <div className="relative">
+                              <User className={ICON_CLASS} aria-hidden="true" />
+                              <FormControl>
+                                <Input
+                                  className="pl-10"
+                                  placeholder="Last name"
+                                  autoComplete="family-name"
+                                  maxLength={100}
+                                  aria-required="true"
+                                  {...field}
+                                />
+                              </FormControl>
+                            </div>
                             <FormMessage />
                           </FormItem>
                         )}
@@ -262,21 +266,23 @@ const MembershipForm: React.FC = () => {
                       control={form.control}
                       name="email"
                       render={({ field }) => (
-                        <FormItem className="relative">
-                          <Mail className={ICON_CLASS} aria-hidden="true" />
+                        <FormItem>
                           <FormLabel>Email Address<RequiredMark /></FormLabel>
-                          <FormControl>
-                            <Input
-                              className="pl-10"
-                              placeholder="you@example.com"
-                              type="email"
-                              inputMode="email"
-                              autoComplete="email"
-                              maxLength={254}
-                              aria-required="true"
-                              {...field}
-                            />
-                          </FormControl>
+                          <div className="relative">
+                            <Mail className={ICON_CLASS} aria-hidden="true" />
+                            <FormControl>
+                              <Input
+                                className="pl-10"
+                                placeholder="you@example.com"
+                                type="email"
+                                inputMode="email"
+                                autoComplete="email"
+                                maxLength={254}
+                                aria-required="true"
+                                {...field}
+                              />
+                            </FormControl>
+                          </div>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -286,20 +292,22 @@ const MembershipForm: React.FC = () => {
                       control={form.control}
                       name="phone"
                       render={({ field }) => (
-                        <FormItem className="relative">
-                          <Phone className={ICON_CLASS} aria-hidden="true" />
+                        <FormItem>
                           <FormLabel>Phone (Optional)</FormLabel>
-                          <FormControl>
-                            <Input
-                              className="pl-10"
-                              placeholder="(123) 456-7890"
-                              type="tel"
-                              inputMode="tel"
-                              autoComplete="tel"
-                              maxLength={32}
-                              {...field}
-                            />
-                          </FormControl>
+                          <div className="relative">
+                            <Phone className={ICON_CLASS} aria-hidden="true" />
+                            <FormControl>
+                              <Input
+                                className="pl-10"
+                                placeholder="(123) 456-7890"
+                                type="tel"
+                                inputMode="tel"
+                                autoComplete="tel"
+                                maxLength={32}
+                                {...field}
+                              />
+                            </FormControl>
+                          </div>
                           <FormMessage />
                         </FormItem>
                       )}
@@ -309,7 +317,7 @@ const MembershipForm: React.FC = () => {
                       <label htmlFor="membership-website">Website</label>
                       <Input id="membership-website" tabIndex={-1} autoComplete="off" {...form.register("website")} />
                     </div>
-                    <Button type="submit" variant="belizeBlue" className="w-full mt-4 py-6 flex items-center justify-center" disabled={submitting}>
+                    <Button type="submit" variant="belizeBlue" className="mt-4 h-auto min-h-12 w-full whitespace-normal px-3 py-3 text-center" disabled={submitting}>
                       {submitting ? (
                         <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden="true" />
                       ) : (

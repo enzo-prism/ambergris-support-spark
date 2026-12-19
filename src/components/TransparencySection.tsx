@@ -83,19 +83,19 @@ const TransparencySection: React.FC = () => {
               <TabsList className="mb-0 grid h-auto grid-cols-1 gap-2 bg-transparent p-0 sm:grid-cols-3 sm:gap-0">
                 <TabsTrigger 
                   value="promise" 
-                  className={`py-3 text-sm sm:text-base ${selectedTab === "promise" ? 'text-belize-green border-b-2 border-belize-green' : 'text-gray-600 border-b-2 border-transparent'}`}
+                  className={`h-full whitespace-normal py-3 text-sm md:text-base ${selectedTab === "promise" ? 'text-belize-green border-b-2 border-belize-green' : 'text-gray-600 border-b-2 border-transparent'}`}
                 >
                   Donation Model
                 </TabsTrigger>
                 <TabsTrigger 
                   value="reports" 
-                  className={`py-3 text-sm sm:text-base ${selectedTab === "reports" ? 'text-belize-green border-b-2 border-belize-green' : 'text-gray-600 border-b-2 border-transparent'}`}
+                  className={`h-full whitespace-normal py-3 text-sm md:text-base ${selectedTab === "reports" ? 'text-belize-green border-b-2 border-belize-green' : 'text-gray-600 border-b-2 border-transparent'}`}
                 >
                   Financial Commitment
                 </TabsTrigger>
                 <TabsTrigger 
                   value="projects" 
-                  className={`py-3 text-sm sm:text-base ${selectedTab === "projects" ? 'text-belize-green border-b-2 border-belize-green' : 'text-gray-600 border-b-2 border-transparent'}`}
+                  className={`h-full whitespace-normal py-3 text-sm md:text-base ${selectedTab === "projects" ? 'text-belize-green border-b-2 border-belize-green' : 'text-gray-600 border-b-2 border-transparent'}`}
                 >
                   Project Financials
                 </TabsTrigger>
@@ -166,7 +166,7 @@ const TransparencySection: React.FC = () => {
             
             <TabsContent value="reports" className="p-4 sm:p-6 md:p-10 mt-0">
               <div className="grid md:grid-cols-2 gap-10">
-                <div className="bg-white p-6 border border-gray-200 rounded-lg relative col-span-2">
+                <div className="bg-white p-6 border border-gray-200 rounded-lg relative md:col-span-2">
                   <h4 className="font-bold text-xl mb-6">Our Financial Commitment</h4>
                   <ul className="space-y-4 mb-8">
                     <li className="flex gap-3">
@@ -187,7 +187,7 @@ const TransparencySection: React.FC = () => {
                     </li>
                   </ul>
                   <div className="bg-gray-50 p-4 rounded-lg">
-                    <div className="flex justify-between items-center">
+                    <div className="flex flex-wrap justify-between items-center gap-2">
                       <div className="flex gap-2 items-center">
                         <span className="bg-belize-green/10 p-1.5 rounded">
                           <Users className="h-4 w-4 text-belize-green" />
@@ -212,21 +212,21 @@ const TransparencySection: React.FC = () => {
                   </Button>
                 </div>
                 
-                <div className="bg-belize-light/30 p-4 sm:p-6 rounded-lg mb-8">
+                <div className="bg-belize-light/30 p-3 sm:p-6 rounded-lg mb-8">
                   <h4 className="text-lg sm:text-xl font-bold mb-3">Week #4 Summer Camp at Basil Jones, Mile 14, Ambergris Caye</h4>
                   <p className="text-gray-700 mb-6">
                     Financial breakdown of our summer camp project, showing complete transparency in how funds were raised and spent.
                     All money is in Belize Dollars (BZD).
                   </p>
                   
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div className="overflow-x-auto">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div className="min-w-0">
                       <h5 className="text-lg font-semibold mb-4 flex items-center gap-2">
                         <span className="w-8 h-8 bg-belize-green text-white rounded-full flex items-center justify-center text-sm">$</span>
                         Donations Received
                       </h5>
-                      <div className="overflow-x-auto -mx-4 sm:mx-0">
-                        <Table className="min-w-full">
+                      <div>
+                        <Table className="w-full table-fixed [overflow-wrap:anywhere] [&_td]:px-1 [&_th]:px-1 sm:[&_td]:px-3 sm:[&_th]:px-3">
                           <TableHeader>
                             <TableRow>
                               <TableHead className="w-[60%]">Source</TableHead>
@@ -266,13 +266,13 @@ const TransparencySection: React.FC = () => {
                       </p>
                     </div>
                     
-                    <div className="overflow-x-auto">
+                    <div className="min-w-0">
                       <h5 className="text-lg font-semibold mb-4 flex items-center gap-2">
                         <span className="w-8 h-8 bg-belize-coral text-white rounded-full flex items-center justify-center text-sm">$</span>
                         Expenditures
                       </h5>
-                      <div className="overflow-x-auto -mx-4 sm:mx-0">
-                        <Table className="min-w-full">
+                      <div>
+                        <Table className="w-full table-fixed [overflow-wrap:anywhere] [&_td]:px-1 [&_th]:px-1 sm:[&_td]:px-3 sm:[&_th]:px-3">
                           <TableHeader>
                             <TableRow>
                               <TableHead className="w-[60%]">Item</TableHead>

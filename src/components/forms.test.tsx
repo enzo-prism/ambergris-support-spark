@@ -60,6 +60,17 @@ for (const variant of variants) {
       expect(fetchMock).not.toHaveBeenCalled();
     });
 
+    it("brings the first invalid field into view below the fixed header", async () => {
+      render(<variant.Component />);
+      const firstName = screen.getByLabelText(/first name/i);
+      const scroll = vi.fn();
+      firstName.scrollIntoView = scroll;
+      fireEvent.submit(screen.getByRole("form", { name: variant.formName }));
+      await waitFor(() => expect(scroll).toHaveBeenCalledWith(expect.objectContaining({ block: "center" })));
+      expect(document.activeElement).toBe(firstName);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
     it("rejects an invalid email without sending", async () => {
       render(<variant.Component />);
       fillValid(variant.label === "contact");

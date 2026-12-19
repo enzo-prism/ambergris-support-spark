@@ -9,7 +9,7 @@ import { trackInvestmentClick } from "@/lib/analytics";
 const RecurringInvestmentHero: React.FC = () => {
 
   return (
-    <div className="relative min-h-[80vh] flex items-center pt-24 sm:pt-28 pb-16 sm:pb-10 px-6 md:px-0 bg-gradient-to-b from-belize-blue/20 via-white to-white overflow-hidden">
+    <div className="relative min-h-[80vh] flex items-center pt-24 sm:pt-28 pb-12 sm:pb-10 bg-gradient-to-b from-belize-blue/20 via-white to-white overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-20">
         <div className="absolute top-0 left-0 w-64 h-64 bg-belize-blue rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute top-1/4 right-0 w-96 h-96 bg-belize-teal rounded-full blur-3xl translate-x-1/2"></div>
@@ -50,7 +50,7 @@ const RecurringInvestmentHero: React.FC = () => {
             </Button>
           </div>
         </div>
-        <div className="relative mt-8 w-full flex-1 lg:mt-0">
+        <div className="relative w-full flex-1">
           <div className="relative mx-auto w-full max-w-sm px-2 sm:px-6">
             <div className="relative animate-float">
               <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-belize-green/10 shadow-2xl">

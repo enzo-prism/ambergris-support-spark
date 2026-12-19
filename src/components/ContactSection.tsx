@@ -19,32 +19,28 @@ const ContactSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="contact" className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50 scroll-mt-20">
+    <section id="contact" className="py-10 md:py-16 bg-gradient-to-b from-white to-gray-50 scroll-mt-20">
       <div className="container-custom">
-        <div className="max-w-3xl mx-auto text-center mb-12">
+        <div className="max-w-3xl mx-auto text-center mb-8">
           <h2 className="text-3xl md:text-4xl font-bold mb-4 text-belize-green">Get In Touch</h2>
           <p className="text-lg text-gray-700 max-w-2xl mx-auto">
             Have questions or want to learn more about Belize Kids?
             We'd love to hear from you.
           </p>
-          <p className="text-base text-gray-600 max-w-2xl mx-auto mt-3">
-            Please include a line or two about the nature of your inquiry so we
-            know how to help.
-          </p>
           <div className="w-24 h-1 bg-belize-green mx-auto mt-6 rounded-full"></div>
         </div>
 
-        <div className="grid md:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5">
-            <Card className="h-full border-none shadow-lg overflow-hidden">
-              <div className="bg-belize-green text-white p-8">
+            <Card className="h-full overflow-hidden border-none bg-belize-green shadow-lg">
+              <div className="flex h-full flex-col p-5 text-white lg:p-8">
                 <h3 className="mb-6 text-2xl font-bold text-white">Contact Information</h3>
                 <p className="text-white/90 mb-8">
                   Whether you're interested in volunteering, donating, or learning more about our mission,
                   we're here to help.
                 </p>
 
-                <div className="space-y-6">
+                <div className="flex flex-1 flex-col justify-around gap-6">
                   <div className="flex items-center gap-4">
                     <div className="bg-white/20 p-3 rounded-full">
                       <Mail className="h-6 w-6 text-white" />
@@ -114,9 +110,9 @@ const ContactSection: React.FC = () => {
             </Card>
           </div>
 
-          <div className="md:col-span-7">
+          <div className="order-first md:order-none md:col-span-7">
             <Card className="border-none shadow-lg p-1 overflow-hidden">
-              <CardContent className="p-7">
+              <CardContent className="p-4 lg:p-7">
                 <h3 className="mb-3 text-2xl font-bold text-gray-800">Send Us a Message</h3>
                 <p className="mb-6 text-sm text-gray-600">
                   Tell us who you are and the nature of your inquiry. A line or

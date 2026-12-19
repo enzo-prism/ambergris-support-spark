@@ -46,7 +46,7 @@ const Hero: React.FC = () => {
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
-            <Button asChild variant="belizeGradient" size="lg" className="w-full sm:w-auto">
+            <Button asChild variant="belizeGradient" size="lg" className="w-full sm:w-auto sm:px-5 lg:px-4 xl:px-5">
               <Link
                 to="/monthly-investment"
                 onClick={() => trackInvestmentClick("hero_primary", "monthly_investment")}
@@ -55,10 +55,10 @@ const Hero: React.FC = () => {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
-            <Button asChild variant="outlineBelize" size="lg" className="w-full sm:w-auto">
+            <Button asChild variant="outlineBelize" size="lg" className="w-full sm:w-auto sm:px-5 lg:px-4 xl:px-5">
               <a href="/#impact">Our Impact</a>
             </Button>
-            <Button asChild variant="outlineTeal" size="lg" className="w-full sm:w-auto">
+            <Button asChild variant="outlineTeal" size="lg" className="w-full sm:w-auto sm:px-5 lg:px-4 xl:px-5">
               <Link
                 to="/doctors"
                 onClick={() => trackDoctorAppointmentClick("hero_secondary", "doctors")}
@@ -95,11 +95,11 @@ const Hero: React.FC = () => {
                   fallbackSrc="/placeholder.svg"
                 />
               </div>
-              <div className="absolute bottom-3 right-3 rounded-2xl border-l-4 border-belize-green bg-white/95 p-3 shadow-lg backdrop-blur sm:bottom-4 sm:right-4 sm:p-4">
+              <div className="absolute -bottom-3 -right-2 rounded-2xl border-l-4 border-belize-green bg-white/95 p-3 shadow-lg backdrop-blur sm:-bottom-4 sm:-right-4 sm:p-4">
                 <p className="text-sm font-bold text-belize-green sm:text-base">School support</p>
                 <p className="text-xs text-gray-600 sm:text-sm">Books and supplies</p>
               </div>
-              <div className="absolute left-3 top-3 hidden rounded-2xl border-l-4 border-belize-teal bg-white/95 p-4 shadow-lg backdrop-blur sm:block">
+              <div className="absolute -left-4 -top-4 hidden rounded-2xl border-l-4 border-belize-teal bg-white/95 p-4 shadow-lg backdrop-blur sm:block">
                 <p className="text-sm font-bold text-belize-teal">Since 2013</p>
                 <p className="text-xs text-gray-600">Serving Ambergris Caye</p>
               </div>

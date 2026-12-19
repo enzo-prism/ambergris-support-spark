@@ -4,7 +4,7 @@ import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Calendar, User, ArrowLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { Calendar, User, ArrowLeft, ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -19,7 +19,6 @@ import {
   trackDonateClick,
   trackInvestmentClick,
   trackProjectReferenceClick,
-  trackProjectSelect,
   trackProjectView,
 } from "@/lib/analytics";
 import NotFound from "@/pages/NotFound";
@@ -103,7 +102,7 @@ const ProjectDetail: React.FC = () => {
                 </div>
               </div>
               
-              <div className="md:w-1/4 flex justify-center">
+              <div className="hidden md:flex md:w-1/4 justify-center">
                 <div className={`${categoryConfig.color} p-6 rounded-full`}>
                   <CategoryIcon className="h-6 w-6 text-white" />
                 </div>
@@ -115,8 +114,8 @@ const ProjectDetail: React.FC = () => {
 
       <main className="py-8 md:py-12">
         <div className="container-custom">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="md:col-span-2">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-2">
               <Card className="shadow-md border-t-4 border-t-belize-green overflow-hidden">
                 <CardContent className="p-6 md:p-8">
                   {project.category === "healthcare" && (
@@ -183,12 +182,12 @@ const ProjectDetail: React.FC = () => {
               )}
             </div>
 
-            <div className="md:col-span-1">
+            <div className="lg:col-span-1">
               <Card className="shadow-md mb-8">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold mb-4 text-belize-green">Project Info</h3>
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center pb-3 border-b border-gray-100">
+                    <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
                       <span className="text-gray-600">Category:</span>
                       <span className="font-medium capitalize flex items-center">
                         <span className={`${categoryConfig.color} p-1 rounded-md inline-flex mr-2`}>
@@ -197,11 +196,11 @@ const ProjectDetail: React.FC = () => {
                         {project.category}
                       </span>
                     </div>
-                    <div className="flex justify-between items-center pb-3 border-b border-gray-100">
+                    <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
                       <span className="text-gray-600">Date:</span>
                       <span className="font-medium">{project.date}</span>
                     </div>
-                    <div className="flex justify-between items-center pb-3 border-b border-gray-100">
+                    <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
                       <span className="text-gray-600">Author:</span>
                       <span className="font-medium">{project.author}</span>
                     </div>
@@ -209,55 +208,16 @@ const ProjectDetail: React.FC = () => {
                 </CardContent>
               </Card>
 
-              <Card className="shadow-md mb-8">
+              <Card className="shadow-md">
                 <CardContent className="p-6">
                   <h3 className="text-xl font-bold mb-4 text-belize-green">Key Numbers</h3>
-                  <div className="grid grid-cols-1 gap-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
                     {project.keyNumbers.map((number, index) => (
                       <div key={index} className="text-center p-4 bg-gray-50 rounded-lg">
                         <p className="text-2xl font-bold text-belize-coral">{number.value}</p>
                         <p className="text-sm text-gray-600">{number.label}</p>
                       </div>
                     ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="shadow-md">
-                <CardContent className="p-6">
-                  <h3 className="text-lg font-bold mb-4 text-belize-green">More Projects</h3>
-                  <div className="space-y-3">
-                    {projects
-                      .filter(p => p.slug !== slug)
-                      .slice(0, 3)
-                      .map((relatedProject, index) => (
-                        <Link 
-                          key={index} 
-                          to={`/projects/${relatedProject.slug}`}
-                          className="flex items-center p-3 rounded-lg hover:bg-gray-50 transition-colors"
-                          onClick={() =>
-                            trackProjectSelect(relatedProject, {
-                              listId: "related_projects",
-                              listName: "More Projects",
-                              source: "project_detail_related",
-                              index: index + 1,
-                            })
-                          }
-                        >
-                          <div
-                            className={`${projectCategoryConfig[relatedProject.category].color} p-1.5 rounded-md mr-3 shrink-0`}
-                          >
-                            {React.createElement(projectCategoryConfig[relatedProject.category].icon, {
-                              className: "h-6 w-6 text-white",
-                            })}
-                          </div>
-                          <div className="flex-1">
-                            <h4 className="text-sm font-medium line-clamp-2 text-belize-green">{relatedProject.title}</h4>
-                            <span className="text-xs text-gray-500">{relatedProject.date}</span>
-                          </div>
-                          <ChevronRight className="w-4 h-4 text-gray-400" />
-                        </Link>
-                      ))}
                   </div>
                 </CardContent>
               </Card>

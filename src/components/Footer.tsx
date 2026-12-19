@@ -22,14 +22,14 @@ const Footer: React.FC = () => {
   return (
     <footer className="border-t border-belize-green/10 bg-gradient-to-b from-white to-belize-light/40">
       <div className="container-custom py-14">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 md:gap-8">
           {/* Column 1: Logo + About */}
           <div className="space-y-4 md:pr-4">
-            <Link to="/" className="inline-block">
+            <Link to="/" className="inline-block w-full max-w-[245px]">
               <Image
                 src="/lovable-uploads/cc1bb947-c2e0-4bd5-8ffc-d1667dfb614e.png"
                 alt="Belize Kids Logo"
-                className="h-12 w-auto"
+                className="h-auto w-full"
               />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-gray-600">

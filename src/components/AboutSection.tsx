@@ -49,7 +49,7 @@ const AboutSection: React.FC = () => {
         {/* Hero Image Section */}
         <Reveal className="mb-12 md:mb-16">
           <div className="relative overflow-hidden rounded-3xl bg-gray-900 shadow-glow">
-            <div className="relative h-64 w-full md:h-96">
+            <div className="relative aspect-[4/3] w-full sm:aspect-auto sm:h-80 md:h-96">
               <img
                 src="/lovable-uploads/bc7854c3-5f34-4095-955a-566d30b2ad86.png"
                 alt="Belize Kids Vision Clinic event with children and volunteers from San Pedro Lions Club"
@@ -58,8 +58,8 @@ const AboutSection: React.FC = () => {
                 decoding="async"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 text-white">
+            <div className="absolute inset-0 hidden sm:block bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+            <div className="p-4 text-white sm:absolute sm:bottom-4 sm:left-4 sm:right-4 sm:p-0">
               <p className="text-sm font-medium drop-shadow-sm md:text-base">
                 Community partners working together at a Belize Kids Vision Clinic event, supporting children&apos;s healthcare needs in San Pedro.
               </p>
@@ -67,8 +67,8 @@ const AboutSection: React.FC = () => {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-10">
-          <Reveal className="md:col-span-5">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-5">
             <Card className="h-full border-l-4 border-belize-green p-5 shadow-soft sm:p-6">
               <h3 className="mb-3 text-xl font-bold text-gray-900 sm:mb-4 sm:text-2xl">Transforming Lives in Belize</h3>
               <p className="mb-4 text-sm text-gray-600 sm:mb-6 sm:text-base">
@@ -86,10 +86,10 @@ const AboutSection: React.FC = () => {
                 ))}
               </ul>
 
-              <div className="mb-4 grid grid-cols-3 gap-2 sm:mb-6">
+              <div className="mb-4 grid grid-cols-1 gap-2 min-[420px]:grid-cols-3 sm:mb-6">
                 {achievements.map((achievement, index) => (
-                  <div key={index} className="rounded-xl bg-belize-light/60 p-2 text-center">
-                    <div className="mb-1 flex justify-center">{achievement.icon}</div>
+                  <div key={index} className="flex items-center gap-2 rounded-xl bg-belize-light/60 p-2 min-[420px]:block min-[420px]:text-center">
+                    <div className="flex justify-center min-[420px]:mb-1">{achievement.icon}</div>
                     <p className="text-sm font-bold text-belize-green sm:text-base">{achievement.count}</p>
                     <p className="text-xs text-gray-600">{achievement.label}</p>
                   </div>
@@ -107,7 +107,7 @@ const AboutSection: React.FC = () => {
             </Card>
           </Reveal>
 
-          <div className="space-y-4 sm:space-y-6 md:col-span-7">
+          <div className="grid gap-4 sm:gap-6 lg:col-span-7 lg:grid-rows-3">
             {features.map((feature, index) => (
               <Reveal
                 key={index}

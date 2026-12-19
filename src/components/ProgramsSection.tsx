@@ -64,7 +64,7 @@ const ProgramsSection: React.FC = () => {
           {programs.map((program, index) => (
             <Reveal key={index} delay={index * 100} className="h-full">
             <Card 
-              className="card-hover h-full overflow-hidden border-none shadow-soft"
+              className="card-hover flex h-full flex-col overflow-hidden border-none shadow-soft"
             >
               <CardHeader className={`${program.color} flex flex-col items-center justify-center rounded-t-lg px-6 py-8`}>
                 <div className="rounded-2xl bg-white/20 p-4 backdrop-blur-sm">
@@ -77,7 +77,7 @@ const ProgramsSection: React.FC = () => {
                   {program.description}
                 </CardDescription>
               </CardContent>
-              <CardFooter className="px-6 pb-6">
+              <CardFooter className="mt-auto px-6 pb-6">
                 <Button asChild variant="ghost" className="p-0 h-auto whitespace-normal text-left text-belize-green hover:text-belize-blue hover:bg-transparent">
                   <Link to={program.path}>
                     {program.link} <ArrowRight className="ml-1 h-4 w-4" />

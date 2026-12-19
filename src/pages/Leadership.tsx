@@ -63,7 +63,7 @@ const Leadership: React.FC = () => {
                     name="Don Listwin" 
                     role="Co-Founder" 
                     icon={Briefcase} 
-                    imageSrc="https://imgur.com/lx4GcRr"
+                    imageSrc="/images/don-listwin.webp"
                     bio={<>
                         <p>
                           Don Listwin is the visionary behind Belize Kids. With a distinguished career in technology, 
@@ -86,7 +86,7 @@ const Leadership: React.FC = () => {
                     name="Hilary Valentine" 
                     role="Co-Founder" 
                     icon={HeartHandshake} 
-                    imageSrc="https://imgur.com/gKuoCZQ"
+                    imageSrc="/images/hilary-valentine.webp"
                     bio={<>
                         <p>
                           Hilary Valentine brings a unique blend of design expertise and philanthropic leadership to Belize Kids. 
@@ -107,7 +107,7 @@ const Leadership: React.FC = () => {
                     name="Rebecca Coutant" 
                     role="Co-Executive Director in Belize" 
                     icon={Globe} 
-                    imageSrc="https://imgur.com/NWFJtLJ"
+                    imageSrc="/images/rebecca-coutant.webp"
                     bio={<>
                         <p>
                           Rebecca Coutant's journey to Belize began after a successful career as a bond trader at Lehman Brothers 
@@ -128,7 +128,7 @@ const Leadership: React.FC = () => {
                     name="Gil Nunez" 
                     role="Treasurer in Belize" 
                     icon={Lightbulb} 
-                    imageSrc="https://imgur.com/TmGauI4"
+                    imageSrc="/belize-classroom.webp"
                     bio={<>
                         <p>
                           With over 20 years of experience in Belize's diving industry, Gil Nunez is a true steward of the island's 
@@ -148,7 +148,7 @@ const Leadership: React.FC = () => {
                     name="Jeff Spiegel" 
                     role="Co-Executive Director in Belize" 
                     icon={GraduationCap} 
-                    imageSrc="https://imgur.com/6bz7SEf"
+                    imageSrc="/images/jeff-spiegel.webp"
                     bio={<>
                         <p>
                           Jeff Spiegel's path to Belize was as unique as his contributions to the island. After a decade running a 
@@ -169,7 +169,7 @@ const Leadership: React.FC = () => {
                     name="Mark Evans" 
                     role="Secretary (US Board)" 
                     icon={UserCog} 
-                    imageSrc="https://imgur.com/LPg9IK3"
+                    imageSrc="/images/mark-evans.webp"
                     bio={<>
                         <p>
                           Mark Evans brings 40 years of experience in advertising, marketing, sales, and business analytics to the 

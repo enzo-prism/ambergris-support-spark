@@ -27,15 +27,15 @@ const InvestmentOptions: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-10 items-start">
           <div>
             <Card className="border-none shadow-lg overflow-hidden">
               <div className="bg-gradient-to-r from-belize-green/90 to-belize-teal/80 py-6 px-6">
                 <h3 className="text-2xl font-bold text-white">Your Investment Impact</h3>
               </div>
-              <div className="p-6 bg-white space-y-8">
+              <div className="p-4 sm:p-6 bg-white space-y-8">
                 <div className="flex items-start gap-4 group hover:transform hover:translate-x-1 transition-transform">
-                  <div className="flex-shrink-0 bg-belize-green text-white p-4 rounded-full shadow-md group-hover:shadow-lg transition-all">
+                  <div className="flex-shrink-0 bg-belize-green text-white p-2 sm:p-4 rounded-full shadow-md group-hover:shadow-lg transition-all">
                     <PiggyBank className="h-6 w-6" />
                   </div>
                   <div>
@@ -45,7 +45,7 @@ const InvestmentOptions: React.FC = () => {
                 </div>
                 
                 <div className="flex items-start gap-4 group hover:transform hover:translate-x-1 transition-transform">
-                  <div className="flex-shrink-0 bg-belize-teal text-white p-4 rounded-full shadow-md group-hover:shadow-lg transition-all">
+                  <div className="flex-shrink-0 bg-belize-teal text-white p-2 sm:p-4 rounded-full shadow-md group-hover:shadow-lg transition-all">
                     <PiggyBank className="h-6 w-6" />
                   </div>
                   <div>
@@ -55,7 +55,7 @@ const InvestmentOptions: React.FC = () => {
                 </div>
                 
                 <div className="flex items-start gap-4 group hover:transform hover:translate-x-1 transition-transform">
-                  <div className="flex-shrink-0 bg-belize-coral text-white p-4 rounded-full shadow-md group-hover:shadow-lg transition-all">
+                  <div className="flex-shrink-0 bg-belize-coral text-white p-2 sm:p-4 rounded-full shadow-md group-hover:shadow-lg transition-all">
                     <PiggyBank className="h-6 w-6" />
                   </div>
                   <div>
@@ -65,7 +65,7 @@ const InvestmentOptions: React.FC = () => {
                 </div>
                 
                 <div className="flex items-start gap-4 group hover:transform hover:translate-x-1 transition-transform">
-                  <div className="flex-shrink-0 bg-belize-green text-white p-4 rounded-full shadow-md group-hover:shadow-lg transition-all">
+                  <div className="flex-shrink-0 bg-belize-green text-white p-2 sm:p-4 rounded-full shadow-md group-hover:shadow-lg transition-all">
                     <PiggyBank className="h-6 w-6" />
                   </div>
                   <div>
@@ -76,7 +76,7 @@ const InvestmentOptions: React.FC = () => {
                 
                 <div className="mt-6 pt-6 border-t border-gray-100">
                   <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 bg-gradient-to-r from-belize-green to-belize-teal p-4 rounded-full shadow-md">
+                    <div className="flex-shrink-0 bg-gradient-to-r from-belize-green to-belize-teal p-2 sm:p-4 rounded-full shadow-md">
                       <CheckCircle2 className="h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -94,7 +94,7 @@ const InvestmentOptions: React.FC = () => {
           
           <div>
             <Card className="border-none shadow-xl">
-              <CardContent className="p-6">
+              <CardContent className="p-4 sm:p-6">
                 <div className="space-y-6">
                   <div className="rounded-2xl border border-belize-green/15 bg-belize-light/70 p-5">
                     <h3 className="mb-2 text-xl font-bold text-belize-blue">Coming Soon: Online Investments</h3>
@@ -131,7 +131,7 @@ const InvestmentOptions: React.FC = () => {
                   <Button
                     asChild
                       variant="belizeBlue"
-                      className="w-full mt-4 py-6 flex items-center justify-center"
+                      className="mt-4 h-auto min-h-12 w-full whitespace-normal px-3 py-3 text-center"
                   >
                     <Link
                       to="/monthly-investment"
@@ -140,7 +140,7 @@ const InvestmentOptions: React.FC = () => {
                       }
                     >
                       <PiggyBank className="mr-2 h-5 w-5" />
-                      Learn About Monthly Investing
+                      Explore Monthly Giving
                     </Link>
                   </Button>
                   

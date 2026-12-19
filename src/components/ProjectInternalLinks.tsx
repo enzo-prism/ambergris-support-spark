@@ -3,16 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 
-interface Project {
-  slug: string;
-  title: string;
-  category: string;
-  date: string;
-}
+import type { ProjectRecord } from "@/content/projects";
+import { trackProjectSelect } from "@/lib/analytics";
 
 interface ProjectInternalLinksProps {
-  currentProject: Project;
-  allProjects: Project[];
+  currentProject: ProjectRecord;
+  allProjects: ProjectRecord[];
 }
 
 const ProjectInternalLinks: React.FC<ProjectInternalLinksProps> = ({ currentProject, allProjects }) => {
@@ -23,6 +19,14 @@ const ProjectInternalLinks: React.FC<ProjectInternalLinksProps> = ({ currentProj
   const otherProjects = allProjects
     .filter(p => p.slug !== currentProject.slug && p.category !== currentProject.category)
     .slice(0, 2);
+
+  const trackSelection = (project: ProjectRecord, index: number) =>
+    trackProjectSelect(project, {
+      listId: "related_projects",
+      listName: "More Projects",
+      source: "project_detail_related",
+      index: index + 1,
+    });
 
   return (
     <Card className="mt-8 bg-gray-50">
@@ -35,15 +39,16 @@ const ProjectInternalLinks: React.FC<ProjectInternalLinksProps> = ({ currentProj
             <div className="space-y-2">
               {relatedProjects.map((project, index) => (
                 <Link 
-                  key={index}
+                  key={project.slug}
+                  onClick={() => trackSelection(project, index)}
                   to={`/projects/${project.slug}`}
                   className="flex items-center justify-between p-3 bg-white rounded-md hover:bg-belize-light transition-colors"
                 >
                   <div>
-                    <h5 className="text-sm font-medium text-belize-green line-clamp-2">{project.title}</h5>
+                    <h5 className="text-sm font-medium text-belize-green">{project.title}</h5>
                     <span className="text-xs text-gray-500">{project.date}</span>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-gray-400" />
+                  <ArrowRight className="ml-2 h-4 w-4 shrink-0 text-gray-500" />
                 </Link>
               ))}
             </div>
@@ -56,19 +61,20 @@ const ProjectInternalLinks: React.FC<ProjectInternalLinksProps> = ({ currentProj
             <div className="space-y-2">
               {otherProjects.map((project, index) => (
                 <Link 
-                  key={index}
+                  key={project.slug}
+                  onClick={() => trackSelection(project, relatedProjects.length + index)}
                   to={`/projects/${project.slug}`}
                   className="flex items-center justify-between p-3 bg-white rounded-md hover:bg-belize-light transition-colors"
                 >
                   <div>
-                    <h5 className="text-sm font-medium text-belize-green line-clamp-2">{project.title}</h5>
-                    <div className="flex items-center gap-2 text-xs text-gray-500">
+                    <h5 className="text-sm font-medium text-belize-green">{project.title}</h5>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
                       <span className="capitalize">{project.category}</span>
                       <span>•</span>
                       <span>{project.date}</span>
                     </div>
                   </div>
-                  <ArrowRight className="h-4 w-4 text-gray-400" />
+                  <ArrowRight className="ml-2 h-4 w-4 shrink-0 text-gray-500" />
                 </Link>
               ))}
             </div>

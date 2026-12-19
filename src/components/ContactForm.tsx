@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { showFormError } from "@/lib/showFormError";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Mail, Phone, Send, User } from "lucide-react";
@@ -155,7 +156,7 @@ const ContactForm: React.FC = () => {
 
   return (
     <Form {...form}>
-      <form aria-label="Contact Belize Kids" aria-busy={submitState === "submitting"} onSubmit={form.handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      <form aria-label="Contact Belize Kids" aria-busy={submitState === "submitting"} onSubmit={form.handleSubmit(onSubmit, showFormError)} className="space-y-4" noValidate>
         {submitError && (
           <div role="alert" className="rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive">
             <p>{submitError}</p>

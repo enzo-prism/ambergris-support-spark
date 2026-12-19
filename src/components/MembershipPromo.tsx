@@ -27,7 +27,7 @@ const MembershipPromo: React.FC = () => {
             <Button
               asChild
                 variant="belizeBlue"
-                className="text-lg px-6 py-6 mt-2"
+                className="mt-2 h-auto min-h-12 whitespace-normal px-4 py-3 text-center text-base sm:px-6 sm:text-lg"
             >
               <Link
                 to="/monthly-investment"

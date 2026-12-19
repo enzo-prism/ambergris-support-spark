@@ -62,7 +62,7 @@ const DoctorsAvailability: React.FC = () => {
       
       <Navbar />
       
-      <main className="container-custom pt-20 pb-16 md:pt-28 md:pb-20">
+      <main className="container-custom pt-24 pb-16 md:pt-28 md:pb-20">
         <div className="max-w-4xl mx-auto">
           <div className="mb-8 text-center">
             <h1 className="text-2xl md:text-3xl font-bold text-belize-green mb-2">
@@ -78,7 +78,7 @@ const DoctorsAvailability: React.FC = () => {
             <Card className="mb-8">
               <CardHeader className="pb-2">
                 <h2 className="text-xl md:text-2xl font-semibold flex items-center gap-2">
-                  <Calendar className="h-5 w-5 text-belize-green" />
+                  <Calendar className="h-5 w-5 shrink-0 text-belize-green" />
                   When is the next eye clinic in San Pedro?
                 </h2>
                 <CardDescription>

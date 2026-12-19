@@ -19,11 +19,11 @@ const LeaderCard: React.FC<LeaderCardProps> = ({ name, role, bio, icon: Icon, im
       <div className="md:flex">
         <div className={`${imageSrc ? 'md:w-1/3' : ''}`}>
           {imageSrc ? (
-            <div className="relative h-64 md:h-auto md:min-h-full">
+            <div className="p-5 pb-0 md:p-6 md:pr-0">
               <Image 
                 src={imageSrc} 
                 alt={name} 
-                className="absolute inset-0 h-full w-full object-cover object-top"
+                className="mx-auto h-auto w-full max-w-sm rounded-xl"
               />
             </div>
           ) : null}
@@ -40,9 +40,9 @@ const LeaderCard: React.FC<LeaderCardProps> = ({ name, role, bio, icon: Icon, im
             </div>
             <p className="text-lg font-medium text-belize-teal">{role}</p>
           </CardHeader>
-          <Separator className="mx-6 bg-belize-sand/50" />
+          <Separator className="mx-6 w-auto bg-belize-sand/50" />
           <CardContent className="pt-6">
-            <div className="prose prose-lg max-w-none text-gray-700">
+            <div className="space-y-4 leading-relaxed text-gray-700">
               {bio}
             </div>
           </CardContent>

@@ -45,9 +45,9 @@ const ProjectsPreview: React.FC = () => {
 
             return (
               <Reveal key={post.slug} delay={index * 120} className="h-full">
-                <Card className="card-hover h-full overflow-hidden border-none shadow-soft">
+                <Card className="card-hover flex h-full flex-col overflow-hidden border-none shadow-soft">
                   <div className={`h-2 w-full ${categoryConfig.color}`} />
-                  <CardContent className="pt-5">
+                  <CardContent className="flex flex-1 flex-col pt-5">
                     <div className="mb-4 flex items-center">
                       <div className={`${categoryConfig.color} mr-3 rounded-lg p-1.5`}>
                         <CategoryIcon className="h-5 w-5 text-white" />
@@ -57,7 +57,7 @@ const ProjectsPreview: React.FC = () => {
                       </Badge>
                     </div>
 
-                    <div className="mb-2 flex items-center gap-3 text-sm text-gray-500">
+                    <div className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-500">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-3 w-3" />
                         <span>{post.date}</span>
@@ -75,7 +75,7 @@ const ProjectsPreview: React.FC = () => {
                     </p>
                     <Link
                       to={`/projects/${post.slug}`}
-                      className="inline-flex items-center font-medium text-belize-blue hover:underline"
+                      className="mt-auto inline-flex items-center self-start font-medium text-belize-blue hover:underline"
                       onClick={() =>
                         trackProjectSelect(post, {
                           listId: "home_featured_projects",

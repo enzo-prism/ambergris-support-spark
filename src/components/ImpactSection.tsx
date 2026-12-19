@@ -38,13 +38,13 @@ const ImpactSection: React.FC = () => {
       name: "ACB School Classroom",
       age: "",
       story: "We've built a new classroom at ACB School, allowing more students to receive quality education. When classrooms are available, the federal government funds the teachers, creating sustainable educational opportunities.",
-      image: "https://imgur.com/44skZfu",
+      image: "/images/school-building.webp",
     },
     {
       name: "Boca Del Rio Playground",
       age: "",
       story: "By the end of 2013, the park at Boca Del Rio – one of the most beautiful locations on the island – was in sorry shape. The heavily used basketball court was in need of maintenance, the swing sets and playground were falling apart and Canary Cove stepped in to help. The entrance was blocked to golf carts so that kids could now play freely, under the renovation supervised by Gil Nunez.",
-      image: "https://imgur.com/r8J764N",
+      image: "/images/boca-del-rio.webp",
     },
   ];
 

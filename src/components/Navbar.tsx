@@ -57,6 +57,7 @@ const isNavLink = (item: NavItemLink | NavItemScroll): item is NavItemLink =>
 
 const Navbar: React.FC = () => {
   const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -64,8 +65,17 @@ const Navbar: React.FC = () => {
       setIsScrolled(window.scrollY > 10);
     };
 
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeMobileMenu = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    handleScroll();
+    desktop.addEventListener("change", closeMobileMenu);
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      desktop.removeEventListener("change", closeMobileMenu);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -167,7 +177,7 @@ const Navbar: React.FC = () => {
       <DropdownMenuContent align="center" className="w-[250px] rounded-2xl border-belize-green/10 p-2 shadow-glow">
         <div className="space-y-1">
           {item.items.map((subItem, index) => (
-            <DropdownMenuItem key={index} className="p-0">
+            <DropdownMenuItem asChild key={index}>
               {subItem.type === "link" ? (
                 <Link 
                   to={subItem.to}
@@ -256,7 +266,7 @@ const Navbar: React.FC = () => {
                   icon={item.icon}
                   to={item.type === "link" ? item.to : undefined}
                   href={item.type === "scroll" ? item.href : undefined}
-                  onClick={item.type === "scroll" ? item.action : undefined}
+                  onClick={item.type === "scroll" ? item.action : item.onSelect}
                   hasHighlight={item.hasHighlight}
                 >
                   {item.label}
@@ -323,15 +333,15 @@ const Navbar: React.FC = () => {
       )}
     >
       <div className="container-custom flex justify-between items-center">
-        <Link to="/" className="flex items-center z-20">
+        <Link to="/" className="flex min-w-0 items-center z-20">
           <img 
             src="/lovable-uploads/cc1bb947-c2e0-4bd5-8ffc-d1667dfb614e.png" 
             alt="BelizeKIDS.ORG Logo" 
-            className="h-8 w-auto md:h-10"
+            className="h-auto w-[210px] max-w-full lg:w-[264px]"
           />
         </Link>
 
-        <div className="hidden md:flex items-center space-x-1">
+        <div className="hidden lg:flex items-center space-x-1">
             {mainNavItems.map((item, index) => (
               <div key={index} className="inline-block">
                 {item.type === "link" ? (
@@ -367,7 +377,7 @@ const Navbar: React.FC = () => {
             ))}
           </div>
 
-        <div className="hidden md:flex items-center ml-4 space-x-2">
+        <div className="hidden lg:flex items-center ml-4 space-x-2">
           <Button asChild variant="belizeGradient">
             <Link
               to="/monthly-investment"
@@ -379,16 +389,16 @@ const Navbar: React.FC = () => {
           </Button>
         </div>
 
-        <Sheet>
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="h-11 w-11 text-belize-blue md:hidden">
+            <Button variant="ghost" size="icon" className="h-11 w-11 shrink-0 text-belize-blue lg:hidden">
               <Menu size={24} />
               <span className="sr-only">Open main menu</span>
             </Button>
           </SheetTrigger>
           <SheetContent
             side="right"
-            className="p-0 w-[85%] max-w-[300px] border-none"
+            className="w-[90%] max-w-[320px] border-none p-0 sm:max-w-[320px]"
             aria-labelledby="mobile-nav-title"
             aria-describedby="mobile-nav-description"
           >
@@ -400,13 +410,15 @@ const Navbar: React.FC = () => {
             </SheetHeader>
             <div className="flex flex-col h-full bg-white">
               <div className="flex items-center justify-between border-b p-4 pr-14">
-                <Link to="/" className="flex items-center">
-                  <img 
-                    src="/lovable-uploads/cc1bb947-c2e0-4bd5-8ffc-d1667dfb614e.png" 
-                    alt="BelizeKIDS.ORG Logo" 
-                    className="h-8 w-auto"
-                  />
-                </Link>
+                <SheetClose asChild>
+                  <Link to="/" className="min-w-0">
+                    <img
+                      src="/lovable-uploads/cc1bb947-c2e0-4bd5-8ffc-d1667dfb614e.png"
+                      alt="BelizeKIDS.ORG Logo"
+                      className="h-auto w-[210px] max-w-full"
+                    />
+                  </Link>
+                </SheetClose>
               </div>
               
               <div className="flex-1 overflow-auto py-2 px-1">

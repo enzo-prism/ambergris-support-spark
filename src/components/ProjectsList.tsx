@@ -7,7 +7,6 @@ import {
   Grid,
   LayoutList
 } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
@@ -96,53 +95,28 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
         <div className="mb-8">
           <div className="mb-6">
             <h2 className="text-lg font-medium mb-3 text-gray-800">Filter Projects</h2>
-            <div className="overflow-x-auto -mx-4 px-4 scrollbar-hide pb-2">
-              <Tabs 
-                value={activeTab} 
-                onValueChange={handleTabChange}
-              >
-                <TabsList className="inline-flex h-12 w-auto rounded-full border bg-white p-1 shadow-soft">
-                  <TabsTrigger 
-                    value="all" 
-                    className="px-4 py-2 text-sm font-medium min-w-[80px] data-[state=active]:bg-belize-blue data-[state=active]:text-white rounded-full"
-                  >
-                    All
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="healthcare" 
-                    className="px-4 py-2 text-sm font-medium min-w-[100px] data-[state=active]:bg-belize-blue data-[state=active]:text-white rounded-full"
-                  >
-                    Healthcare
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="education" 
-                    className="px-4 py-2 text-sm font-medium min-w-[100px] data-[state=active]:bg-belize-blue data-[state=active]:text-white rounded-full"
-                  >
-                    Education
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="environment" 
-                    className="px-4 py-2 text-sm font-medium min-w-[110px] data-[state=active]:bg-belize-blue data-[state=active]:text-white rounded-full"
-                  >
-                    Environment
-                  </TabsTrigger>
-                  <TabsTrigger 
-                    value="fundraising" 
-                    className="px-4 py-2 text-sm font-medium min-w-[100px] data-[state=active]:bg-belize-blue data-[state=active]:text-white rounded-full"
-                  >
-                    Fundraising
-                  </TabsTrigger>
-                </TabsList>
-              </Tabs>
+            <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-2">
+              {supportedTabs.map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={activeTab === tab}
+                  onClick={() => handleTabChange(tab)}
+                  className="min-h-11 rounded-full border border-gray-200 bg-white px-3 text-sm font-medium text-gray-700 transition-colors hover:border-belize-blue aria-pressed:border-belize-blue aria-pressed:bg-belize-blue aria-pressed:text-white sm:px-5"
+                >
+                  {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                </button>
+              ))}
             </div>
           </div>
           
           <div className="flex justify-between items-center mb-4">
-            <p className="text-sm text-gray-600">
+            <p aria-live="polite" className="text-sm text-gray-600">
               {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'} found
             </p>
             <ToggleGroup
               type="single"
+              aria-label="Project view"
               size="sm"
               variant="outline"
               value={activeView}
@@ -158,7 +132,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
               <ToggleGroupItem
                 value="grid"
                 aria-label="Grid view"
-                className="data-[state=on]:bg-belize-blue data-[state=on]:text-white data-[state=on]:border-belize-blue"
+                className="h-11 min-w-11 data-[state=on]:bg-belize-blue data-[state=on]:text-white data-[state=on]:border-belize-blue"
               >
                 <Grid size={16} className="mr-1" />
                 <span className="sr-only md:not-sr-only">Grid</span>
@@ -166,7 +140,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
               <ToggleGroupItem
                 value="list"
                 aria-label="List view"
-                className="data-[state=on]:bg-belize-blue data-[state=on]:text-white data-[state=on]:border-belize-blue"
+                className="h-11 min-w-11 data-[state=on]:bg-belize-blue data-[state=on]:text-white data-[state=on]:border-belize-blue"
               >
                 <LayoutList size={16} className="mr-1" />
                 <span className="sr-only md:not-sr-only">List</span>
@@ -188,7 +162,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                     const CategoryIcon = categoryConfig.icon;
 
                     return (
-                  <Card className="card-hover h-full overflow-hidden border border-gray-100 bg-white shadow-soft hover:border-belize-green/20">
+                  <Card className="card-hover flex h-full flex-col overflow-hidden border border-gray-100 bg-white shadow-soft hover:border-belize-green/20">
                     <div className="h-12 flex items-center px-4 border-b border-gray-100">
                       <div className={`${categoryConfig.color} p-1.5 rounded-md mr-3`}>
                         <CategoryIcon className="h-5 w-5 text-white" />
@@ -197,7 +171,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                         {post.category}
                       </Badge>
                     </div>
-                    <CardContent className="pt-5 px-4 md:px-6 md:pt-6 pb-4 md:pb-6">
+                    <CardContent className="flex flex-1 flex-col pt-5 px-4 md:px-6 md:pt-6 pb-4 md:pb-6">
                       <div className="flex items-center text-xs md:text-sm text-gray-500 mb-3 gap-3 flex-wrap">
                         <div className="flex items-center gap-1">
                           <Calendar className="h-3.5 w-3.5 flex-shrink-0" />
@@ -208,7 +182,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                           <span>{post.author}</span>
                         </div>
                       </div>
-                      <h3 className="text-lg font-bold text-belize-green mb-2 line-clamp-2">
+                      <h3 className="text-lg font-bold text-belize-green mb-2">
                         {post.title}
                       </h3>
                       <p className="text-sm text-gray-600 mb-4 line-clamp-3">
@@ -216,7 +190,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                       </p>
                       <Link
                         to={`/projects/${post.slug}`}
-                        className="text-belize-blue hover:underline inline-flex items-center text-sm font-medium mt-auto"
+                        className="text-belize-blue hover:underline inline-flex items-center text-sm font-medium mt-auto self-start"
                         onClick={() =>
                           trackProjectSelect(post, {
                             listId: projectListId,
@@ -255,7 +229,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                     return (
                   <Card className="overflow-hidden border border-gray-100 bg-white shadow-soft transition-all hover:border-belize-green/20 hover:shadow-glow">
                     <div className="flex flex-row">
-                      <div className="w-16 h-auto flex items-center justify-center p-3 bg-gray-50 border-r border-gray-100">
+                      <div className="hidden w-16 shrink-0 sm:flex items-center justify-center p-3 bg-gray-50 border-r border-gray-100">
                         <div className={`${categoryConfig.color} p-2 rounded-md`}>
                           <CategoryIcon className="h-5 w-5 text-white" />
                         </div>
@@ -276,7 +250,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                         <p className="text-sm text-gray-600 mb-3 line-clamp-2">
                           {post.excerpt}
                         </p>
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs text-gray-500 flex items-center">
                             <User className="h-3 w-3 mr-1 flex-shrink-0" />
                             {post.author}
