@@ -185,6 +185,29 @@
   }
 }
 
+@layer components {
+  /* Larger touch area for small text links, with no visual change */
+  .tap-area {
+    @apply relative after:absolute after:-inset-3 after:content-[''];
+  }
+
+  /* Project stories: keep each heading close to the text it introduces */
+  .content-sections > :is(h2, h3) {
+    margin-top: 2rem;
+  }
+
+  .content-sections > :is(h2, h3) + * {
+    margin-top: 0.75rem;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer utilities {
   .text-gradient-belize {
     @apply bg-gradient-to-r from-belize-green to-belize-teal bg-clip-text text-transparent;

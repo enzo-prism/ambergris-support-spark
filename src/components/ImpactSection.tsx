@@ -119,7 +119,7 @@ const ImpactSection: React.FC = () => {
                 key={partner.name}
                 className="rounded-2xl border border-belize-green/10 bg-belize-light/40 p-4"
               >
-                <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+                <div className="mb-1 flex flex-col gap-0.5 xl:flex-row xl:items-baseline xl:justify-between xl:gap-2">
                   <span className="font-semibold text-gray-900">{partner.name}</span>
                   <span className="text-sm font-medium text-belize-green">{partner.tag}</span>
                 </div>
@@ -130,14 +130,14 @@ const ImpactSection: React.FC = () => {
         </Reveal>
 
         <div>
-          <div className="mb-10 flex flex-col items-center justify-between md:flex-row">
+          <div className="mb-10 flex flex-col items-center justify-between md:flex-row md:gap-8">
             <h3 className="text-2xl font-bold text-belize-green">Success Stories</h3>
-            <p className="mt-2 max-w-md text-gray-600 md:mt-0">
+            <p className="mt-2 max-w-md text-center text-gray-600 md:mt-0 md:text-right">
               See how our initiatives are creating positive change in the lives of children across Belize.
             </p>
           </div>
 
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3 lg:gap-8">
             {impactStories.map((story, index) => (
               <Reveal key={index} delay={index * 120}>
                 <div className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-soft transition-all duration-300 hover:shadow-glow">
@@ -148,9 +148,9 @@ const ImpactSection: React.FC = () => {
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
-                  <div className="flex-grow p-6">
-                    <div className="mb-3 flex items-center gap-2">
-                      <div className="h-2 w-2 rounded-full bg-belize-green"></div>
+                  <div className="flex-grow p-5 lg:p-6">
+                    <div className="mb-3 flex items-start gap-2">
+                      <div className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-belize-green"></div>
                       <h4 className="text-xl font-bold text-belize-green">{story.name}{story.age ? `, ${story.age}` : ''}</h4>
                     </div>
                     <p className="text-gray-700">{story.story}</p>

@@ -26,7 +26,7 @@ const ProjectsPreview: React.FC = () => {
         <Reveal className="mb-10 flex flex-col items-stretch justify-between gap-4 sm:items-start md:flex-row md:items-center">
           <div>
             <span className="section-eyebrow mb-3">Featured Work</span>
-            <h2 className="mb-2 text-3xl font-bold text-belize-blue md:text-4xl">Featured Projects</h2>
+            <h2 className="mb-2 text-3xl font-bold text-gray-900 md:text-4xl">Featured Projects</h2>
             <p className="max-w-2xl text-lg text-gray-700">
               Explore selected Belize Kids initiatives and project updates
             </p>
@@ -75,7 +75,7 @@ const ProjectsPreview: React.FC = () => {
                     </p>
                     <Link
                       to={`/projects/${post.slug}`}
-                      className="mt-auto inline-flex items-center self-start font-medium text-belize-blue hover:underline"
+                      className="tap-area mt-auto inline-flex items-center self-start font-medium text-belize-blue hover:underline"
                       onClick={() =>
                         trackProjectSelect(post, {
                           listId: "home_featured_projects",
@@ -85,7 +85,7 @@ const ProjectsPreview: React.FC = () => {
                         })
                       }
                     >
-                      Read more<span className="sr-only"> about {post.title}</span> <ArrowRight className="ml-1 h-3 w-3" />
+                      Read more<span className="sr-only"> about {post.title}</span> <ArrowRight className="ml-1 h-4 w-4" />
                     </Link>
                   </CardContent>
                 </Card>

@@ -133,7 +133,7 @@ const MembershipForm: React.FC = () => {
                 
                 <ul className="space-y-4">
                   <li className="flex items-start">
-                    <div className="bg-white/20 p-1 rounded-full mr-3 mt-1">
+                    <div className="bg-white/20 p-1 rounded-full mr-3 flex-shrink-0">
                       <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
@@ -141,7 +141,7 @@ const MembershipForm: React.FC = () => {
                     <span>Exclusive member updates and reports</span>
                   </li>
                   <li className="flex items-start">
-                    <div className="bg-white/20 p-1 rounded-full mr-3 mt-1">
+                    <div className="bg-white/20 p-1 rounded-full mr-3 flex-shrink-0">
                       <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
@@ -149,7 +149,7 @@ const MembershipForm: React.FC = () => {
                     <span>Recognition in our member community</span>
                   </li>
                   <li className="flex items-start">
-                    <div className="bg-white/20 p-1 rounded-full mr-3 mt-1">
+                    <div className="bg-white/20 p-1 rounded-full mr-3 flex-shrink-0">
                       <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
@@ -157,7 +157,7 @@ const MembershipForm: React.FC = () => {
                     <span>Priority access to impact stories</span>
                   </li>
                   <li className="flex items-start">
-                    <div className="bg-white/20 p-1 rounded-full mr-3 mt-1">
+                    <div className="bg-white/20 p-1 rounded-full mr-3 flex-shrink-0">
                       <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
@@ -319,9 +319,9 @@ const MembershipForm: React.FC = () => {
                     </div>
                     <Button type="submit" variant="belizeBlue" className="mt-4 h-auto min-h-12 w-full whitespace-normal px-3 py-3 text-center" disabled={submitting}>
                       {submitting ? (
-                        <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden="true" />
+                        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
                       ) : (
-                        <Users className="mr-2 h-5 w-5" aria-hidden="true" />
+                        <Users className="h-5 w-5" aria-hidden="true" />
                       )}
                       {submitting ? "Sending…" : "Send membership interest"}
                     </Button>

@@ -69,7 +69,7 @@ const AboutSection: React.FC = () => {
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-5">
-            <Card className="h-full border-l-4 border-belize-green p-5 shadow-soft sm:p-6">
+            <Card className="h-full border-0 border-l-4 border-belize-green p-5 shadow-soft sm:p-6">
               <h3 className="mb-3 text-xl font-bold text-gray-900 sm:mb-4 sm:text-2xl">Transforming Lives in Belize</h3>
               <p className="mb-4 text-sm text-gray-600 sm:mb-6 sm:text-base">
                 Belize Kids emerged from Don Listwin&apos;s desire to create sustainable solutions for underserved communities in Belize.
@@ -112,8 +112,9 @@ const AboutSection: React.FC = () => {
               <Reveal
                 key={index}
                 delay={index * 120}
-                className="card-hover rounded-2xl border-l-4 border-belize-green bg-white p-5 shadow-soft sm:p-6"
+                className="h-full"
               >
+                <div className="card-hover flex h-full flex-col justify-center rounded-2xl border-l-4 border-belize-green bg-white p-5 shadow-soft sm:p-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
                   <div className="mx-auto rounded-2xl bg-belize-green/10 p-3 text-belize-green sm:mx-0 sm:mt-1">
                     {feature.icon}
@@ -122,6 +123,7 @@ const AboutSection: React.FC = () => {
                     <h4 className="mb-1 text-lg font-bold text-gray-900 sm:mb-2 sm:text-xl">{feature.title}</h4>
                     <p className="text-sm text-gray-600 sm:text-base">{feature.description}</p>
                   </div>
+                </div>
                 </div>
               </Reveal>
             ))}

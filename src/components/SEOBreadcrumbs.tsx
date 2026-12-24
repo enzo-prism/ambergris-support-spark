@@ -22,12 +22,12 @@ interface SEOBreadcrumbsProps {
 const SEOBreadcrumbs: React.FC<SEOBreadcrumbsProps> = ({ items }) => {
   return (
     <Breadcrumb className="py-4">
-      <BreadcrumbList>
+      <BreadcrumbList className="flex-nowrap">
         <BreadcrumbItem>
           <BreadcrumbLink asChild>
             <Link
               to="/"
-              className="flex items-center text-belize-blue hover:text-belize-coral"
+              className="flex items-center tap-area text-belize-blue hover:text-belize-coral"
               aria-label="Go to homepage"
             >
               <Home className="h-4 w-4" />
@@ -40,15 +40,15 @@ const SEOBreadcrumbs: React.FC<SEOBreadcrumbsProps> = ({ items }) => {
           return (
             <React.Fragment key={`${item.name}-${index}`}>
               <BreadcrumbSeparator />
-              <BreadcrumbItem>
+              <BreadcrumbItem className={isLast ? "min-w-0" : "shrink-0"}>
                 {item.href && !isLast ? (
                   <BreadcrumbLink asChild>
-                    <Link to={item.href} className="hover:text-belize-blue">
+                    <Link to={item.href} className="tap-area hover:text-belize-blue">
                       {item.name}
                     </Link>
                   </BreadcrumbLink>
                 ) : (
-                  <BreadcrumbPage className="font-medium text-gray-900">
+                  <BreadcrumbPage className="truncate font-medium text-gray-900">
                     {item.name}
                   </BreadcrumbPage>
                 )}

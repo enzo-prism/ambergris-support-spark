@@ -1,6 +1,6 @@
 
 import React from "react";
-import { MapPin, ExternalLink } from "lucide-react";
+import { ChevronRight, MapPin, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -48,12 +48,12 @@ const ClinicLocation: React.FC<ClinicLocationProps> = ({ minimal = false }) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline" className="w-full mb-4 justify-between">
+        <Button variant="outline" className="w-full justify-between">
           <div className="flex items-center">
             <MapPin className="h-5 w-5 text-belize-coral mr-2" />
             <span className="text-sm md:text-base">Map and directions</span>
           </div>
-          <ExternalLink className="h-4 w-4 ml-2" />
+          <ChevronRight className="h-4 w-4" />
         </Button>
       </DialogTrigger>
       <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] grid-rows-[auto_minmax(0,1fr)_auto] rounded-xl p-4 sm:max-w-md sm:p-6">
@@ -92,7 +92,7 @@ const ClinicLocation: React.FC<ClinicLocationProps> = ({ minimal = false }) => {
           className="w-full"
           onClick={() => openMap("dialog_button")}
         >
-          <MapPin className="h-4 w-4 mr-2" />
+          <MapPin className="h-4 w-4" />
           Open in Maps
         </Button>
       </DialogContent>

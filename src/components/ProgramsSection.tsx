@@ -78,9 +78,9 @@ const ProgramsSection: React.FC = () => {
                 </CardDescription>
               </CardContent>
               <CardFooter className="mt-auto px-6 pb-6">
-                <Button asChild variant="ghost" className="p-0 h-auto whitespace-normal text-left text-belize-green hover:text-belize-blue hover:bg-transparent">
+                <Button asChild variant="ghost" className="tap-area p-0 h-auto whitespace-normal text-left text-belize-green hover:text-belize-blue hover:bg-transparent">
                   <Link to={program.path}>
-                    {program.link} <ArrowRight className="ml-1 h-4 w-4" />
+                    {program.link} <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
               </CardFooter>
@@ -105,8 +105,8 @@ const ProgramsSection: React.FC = () => {
                   Dr. Caroline Fisher from Stanford to establish the first eye clinic in the area, providing free eye screenings 
                   and subsidized eyewear for families in need.
                 </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4 mb-6">
-                  <div className="flex items-center">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 gap-y-3 gap-x-4 mb-6">
+                  <div className="flex items-start lg:col-span-2">
                     <MapPin className="h-5 w-5 text-belize-coral mr-2 flex-shrink-0" />
                     <div>
                       <span className="text-sm font-medium">Location</span>
@@ -114,7 +114,7 @@ const ProgramsSection: React.FC = () => {
                       <span className="text-xs block text-gray-600">Barrier Reef Drive, Ambergris Caye</span>
                     </div>
                   </div>
-                  <div className="flex items-center">
+                  <div className="flex items-start">
                     <Calendar className="h-5 w-5 text-belize-coral mr-2 flex-shrink-0" />
                     <div>
                       <span className="text-sm font-medium">Operating Since</span>
@@ -122,7 +122,7 @@ const ProgramsSection: React.FC = () => {
                       <span className="text-xs block text-gray-600">Intermittent schedule</span>
                     </div>
                   </div>
-                  <div className="flex items-center">
+                  <div className="flex items-start">
                     <Building2 className="h-5 w-5 text-belize-coral mr-2 flex-shrink-0" />
                     <div>
                       <span className="text-sm font-medium">Partners</span>
@@ -133,7 +133,7 @@ const ProgramsSection: React.FC = () => {
                 </div>
                 <ul className="space-y-2 mb-6">
                   <li className="flex items-start">
-                    <div className="rounded-full bg-belize-green/20 p-0.5 mr-3 mt-1">
+                    <div className="rounded-full bg-belize-green/20 p-0.5 mr-3 mt-0.5 flex-shrink-0">
                       <svg className="h-3 w-3 text-belize-green" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
@@ -141,7 +141,7 @@ const ProgramsSection: React.FC = () => {
                     <span className="text-sm">Eye screenings for children and adults</span>
                   </li>
                   <li className="flex items-start">
-                    <div className="rounded-full bg-belize-green/20 p-0.5 mr-3 mt-1">
+                    <div className="rounded-full bg-belize-green/20 p-0.5 mr-3 mt-0.5 flex-shrink-0">
                       <svg className="h-3 w-3 text-belize-green" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
@@ -149,7 +149,7 @@ const ProgramsSection: React.FC = () => {
                     <span className="text-sm">Partnership with Stanford Medicine ophthalmologists</span>
                   </li>
                   <li className="flex items-start">
-                    <div className="rounded-full bg-belize-green/20 p-0.5 mr-3 mt-1">
+                    <div className="rounded-full bg-belize-green/20 p-0.5 mr-3 mt-0.5 flex-shrink-0">
                       <svg className="h-3 w-3 text-belize-green" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
@@ -160,7 +160,7 @@ const ProgramsSection: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                   <Button asChild variant="belizeBlue">
                     <Link to="/projects/october-vision-clinic">
-                      Clinic history <ArrowRight className="ml-2 h-4 w-4" />
+                      Clinic history <ArrowRight className="h-4 w-4" />
                     </Link>
                   </Button>
                   <Button
@@ -176,7 +176,7 @@ const ProgramsSection: React.FC = () => {
                         )
                       }
                     >
-                      <User className="mr-2 h-4 w-4" />
+                      <User className="h-4 w-4" />
                       Clinic Updates
                     </Link>
                   </Button>
@@ -239,7 +239,7 @@ const ProgramsSection: React.FC = () => {
             <Button asChild variant="belizeGreen">
               <Link to="/projects">
                 View Our Projects
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight className="h-5 w-5" />
               </Link>
             </Button>
           </div>

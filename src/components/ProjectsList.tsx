@@ -35,15 +35,11 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
   onTabChange 
 }) => {
   const isMobile = useIsMobile();
-  const [activeView, setActiveView] = useState<"grid" | "list">("grid");
+  // Follow the screen size until the visitor picks a view.
+  const [chosenView, setActiveView] = useState<"grid" | "list" | null>(null);
+  const activeView = chosenView ?? (isMobile ? "list" : "grid");
   const [activeTab, setActiveTab] = useState<string>("all");
   
-  useEffect(() => {
-    if (isMobile) {
-      setActiveView("list");
-    }
-  }, [isMobile]);
-
   useEffect(() => {
     if (initialTab && supportedTabs.includes(initialTab as (typeof supportedTabs)[number])) {
       setActiveTab(initialTab);
@@ -134,7 +130,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                 aria-label="Grid view"
                 className="h-11 min-w-11 data-[state=on]:bg-belize-blue data-[state=on]:text-white data-[state=on]:border-belize-blue"
               >
-                <Grid size={16} className="mr-1" />
+                <Grid size={16} className="md:mr-1" />
                 <span className="sr-only md:not-sr-only">Grid</span>
               </ToggleGroupItem>
               <ToggleGroupItem
@@ -142,7 +138,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                 aria-label="List view"
                 className="h-11 min-w-11 data-[state=on]:bg-belize-blue data-[state=on]:text-white data-[state=on]:border-belize-blue"
               >
-                <LayoutList size={16} className="mr-1" />
+                <LayoutList size={16} className="md:mr-1" />
                 <span className="sr-only md:not-sr-only">List</span>
               </ToggleGroupItem>
             </ToggleGroup>
@@ -190,7 +186,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                       </p>
                       <Link
                         to={`/projects/${post.slug}`}
-                        className="text-belize-blue hover:underline inline-flex items-center text-sm font-medium mt-auto self-start"
+                        className="text-belize-blue tap-area hover:underline inline-flex items-center text-sm font-medium mt-auto self-start"
                         onClick={() =>
                           trackProjectSelect(post, {
                             listId: projectListId,
@@ -257,7 +253,7 @@ const ProjectsList: React.FC<ProjectsListProps> = ({
                           </span>
                           <Link
                             to={`/projects/${post.slug}`}
-                            className="text-belize-blue hover:underline inline-flex items-center text-sm font-medium"
+                            className="text-belize-blue tap-area hover:underline inline-flex items-center text-sm font-medium"
                             onClick={() =>
                               trackProjectSelect(post, {
                                 listId: projectListId,

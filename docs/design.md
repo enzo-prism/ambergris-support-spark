@@ -33,3 +33,13 @@ Fixed contrast on green panels, mobile tap-target overflow, hero clipping, priva
 Follow-up from the live visual pass:
 - Homepage contact is a first-party form with a required “Nature of inquiry” field. Keep Typeform `Zovvt0T2` as a fallback link only — its message field is optional, so the embed is not enough.
 - Coming soon / clinic empty states use the same mint surfaces as the rest of the site instead of bare gray boxes.
+
+## Second visual pass (2026-12-24)
+
+- Use `public/images/belize-kids-logo.png` (transparent) on the site. The older logo file has a white box that shows on tinted headers.
+- `Button` already adds the gap and sizes its icon. Do not add `mr-2`, `ml-2` or icon sizes inside it.
+- The Tailwind typography plugin is not installed, so `prose` classes do nothing. Use `space-y-*` or `.content-sections` for long text.
+- Do not put `card-hover` on a `Reveal`. The reveal transform cancels the hover. Put it on an inner element.
+- Use `.tap-area` to enlarge the tap target of a small text link without moving the layout.
+- The projects page follows the screen size (list on phones, grid above) until the visitor picks a view.
+- Keep `501(c)(3)` in a `whitespace-nowrap` span.
