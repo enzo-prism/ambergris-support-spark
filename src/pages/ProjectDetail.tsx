@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Calendar, User, ArrowLeft, ExternalLink } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import ProjectDetailGallery from "@/components/ProjectDetailGallery";
 import ProjectInternalLinks from "@/components/ProjectInternalLinks";
 import ProjectSEOContent from "@/components/ProjectSEOContent";
@@ -139,24 +138,24 @@ const ProjectDetail: React.FC = () => {
               )}
 
               <div className="mt-8">
-                <h3 className="text-xl font-bold mb-4 text-belize-green">Project Highlights</h3>
-                <div className="grid grid-cols-1 gap-3">
+                <h2 className="text-xl font-bold mb-4 text-belize-green">Project Highlights</h2>
+                <ul className="grid grid-cols-1 gap-3">
                   {project.highlights.map((highlight, index) => (
-                    <Alert key={index} className="flex items-start gap-3 border-gray-100 bg-white">
-                      <div className={`${categoryConfig.color} p-1 rounded-md`}>
+                    <li key={index} className="flex items-center gap-3 rounded-lg border border-gray-100 bg-white p-4">
+                      <div className={`${categoryConfig.color} shrink-0 rounded-md p-1`}>
                         <CategoryIcon className="h-6 w-6 text-white" />
                       </div>
-                      <AlertDescription className="text-gray-700">
+                      <span className="text-sm text-gray-700">
                         {highlight}
-                      </AlertDescription>
-                    </Alert>
+                      </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               {project.references && (
                 <div className="mt-8">
-                  <h3 className="text-xl font-bold mb-4 text-belize-green">References & Further Reading</h3>
+                  <h2 className="text-xl font-bold mb-4 text-belize-green">References & Further Reading</h2>
                   <div className="grid grid-cols-1 gap-3">
                     {project.references.map((reference, index) => (
                       <a 
@@ -185,9 +184,9 @@ const ProjectDetail: React.FC = () => {
             <div className="lg:col-span-1">
               <Card className="shadow-md mb-8">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4 text-belize-green">Project Info</h3>
+                  <h2 className="text-xl font-bold mb-4 text-belize-green">Project Info</h2>
                   <div className="space-y-4">
-                    <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
+                    <div className="flex flex-wrap justify-between items-center gap-2 border-b border-gray-100 pb-3 last:border-0 last:pb-0">
                       <span className="text-gray-600">Category:</span>
                       <span className="font-medium capitalize flex items-center">
                         <span className={`${categoryConfig.color} p-1 rounded-md inline-flex mr-2`}>
@@ -196,11 +195,11 @@ const ProjectDetail: React.FC = () => {
                         {project.category}
                       </span>
                     </div>
-                    <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
+                    <div className="flex flex-wrap justify-between items-center gap-2 border-b border-gray-100 pb-3 last:border-0 last:pb-0">
                       <span className="text-gray-600">Date:</span>
                       <span className="font-medium">{project.date}</span>
                     </div>
-                    <div className="flex flex-wrap justify-between items-center gap-2 pb-3 border-b border-gray-100">
+                    <div className="flex flex-wrap justify-between items-center gap-2 border-b border-gray-100 pb-3 last:border-0 last:pb-0">
                       <span className="text-gray-600">Author:</span>
                       <span className="font-medium">{project.author}</span>
                     </div>
@@ -210,7 +209,7 @@ const ProjectDetail: React.FC = () => {
 
               <Card className="shadow-md">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-bold mb-4 text-belize-green">Key Numbers</h3>
+                  <h2 className="text-xl font-bold mb-4 text-belize-green">Key Numbers</h2>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
                     {project.keyNumbers.map((number, index) => (
                       <div key={index} className="text-center p-4 bg-gray-50 rounded-lg">
@@ -233,7 +232,7 @@ const ProjectDetail: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
             <div>
-              <h3 className="text-xl font-bold mb-4 text-belize-green">Help Support Our Work</h3>
+              <h2 className="text-xl font-bold mb-4 text-belize-green">Help Support Our Work</h2>
               <p className="mb-6 text-gray-700">Your donations help improve children’s lives in Belize through education, healthcare, and environmental programs.</p>
               <Button 
                 asChild
@@ -250,7 +249,7 @@ const ProjectDetail: React.FC = () => {
             </div>
             
             <div>
-              <h3 className="text-xl font-bold mb-4 text-belize-green">Get Involved</h3>
+              <h2 className="text-xl font-bold mb-4 text-belize-green">Get Involved</h2>
               <p className="mb-6 text-gray-700">Join our mission to create a better future for the children of Belize. Volunteer, donate, or spread the word about our initiatives.</p>
               <Button 
                 asChild

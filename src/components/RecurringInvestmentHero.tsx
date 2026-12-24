@@ -13,7 +13,7 @@ const RecurringInvestmentHero: React.FC = () => {
       <div className="absolute inset-0 z-0 opacity-20">
         <div className="absolute top-0 left-0 w-64 h-64 bg-belize-blue rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute top-1/4 right-0 w-96 h-96 bg-belize-teal rounded-full blur-3xl translate-x-1/2"></div>
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-belize-coral rounded-full blur-3xl -translate-y-1/2"></div>
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-belize-green rounded-full blur-3xl -translate-y-1/2"></div>
       </div>
       
       <div className="container-custom relative z-10 flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
@@ -43,9 +43,9 @@ const RecurringInvestmentHero: React.FC = () => {
                   )
                 }
               >
-                <CreditCard className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+                <CreditCard className="h-4 w-4 sm:h-5 sm:w-5" />
                 Ways to Give
-                <ArrowRight className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
+                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
               </a>
             </Button>
           </div>

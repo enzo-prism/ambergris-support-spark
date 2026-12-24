@@ -2,7 +2,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { 
   CheckCircle, 
   BarChart2, 
@@ -48,9 +47,9 @@ const TransparencySection: React.FC = () => {
     <section className="section-padding bg-gradient-to-b from-gray-50 to-white">
       <div className="container-custom">
         <div className="max-w-3xl mx-auto text-center mb-16">
-          <Badge variant="outline" className="mb-4 rounded-full border-belize-green/20 bg-belize-green/10 text-belize-green">
+          <span className="section-eyebrow mb-4">
             100% Transparent
-          </Badge>
+          </span>
           <h2 className="mb-6 text-3xl font-bold text-gray-900 md:text-4xl">Our Transparency Promise</h2>
           <p className="text-lg text-gray-700">
             We believe in complete transparency. Every dollar is accounted for, and we're proud to share 
@@ -58,11 +57,11 @@ const TransparencySection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-10 mb-16">
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-10 mb-16">
           {transparencyFeatures.map((feature, index) => (
             <div 
               key={index} 
-              className="text-center bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+              className="text-center bg-white p-6 lg:p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
             >
               <div className="bg-belize-light w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
                 {feature.icon}
@@ -73,7 +72,7 @@ const TransparencySection: React.FC = () => {
           ))}
         </div>
 
-        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-16">
+        <div className="bg-white rounded-xl shadow-lg overflow-hidden">
           <Tabs 
             value={selectedTab} 
             onValueChange={setSelectedTab}
@@ -243,7 +242,7 @@ const TransparencySection: React.FC = () => {
                               <TableCell className="text-right">$150</TableCell>
                             </TableRow>
                             <TableRow>
-                              <TableCell>San Pedro LobsterFestival Donations</TableCell>
+                              <TableCell>San Pedro Lobster Festival Donations</TableCell>
                               <TableCell className="text-right">$500</TableCell>
                             </TableRow>
                             <TableRow>

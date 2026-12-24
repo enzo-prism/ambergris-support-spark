@@ -92,7 +92,7 @@ export const projects: ProjectRecord[] = [
     content: `
       <p>BelizeKids.org, in conjunction with the Belize Council for the Visually Impaired (BCVI), the San Pedro Lions Club, and Stanford University, established the Stanford Belize Vision Clinic (SBVC) in 2017 to address the critical need for accessible vision care on Ambergris Caye.</p>
 
-      <h3 class="text-xl font-bold text-belize-green mt-6 mb-2">Foundational Partnerships</h3>
+      <h2 class="text-xl font-bold text-belize-green mt-6 mb-2">Foundational Partnerships</h2>
       <p>The clinic's inception was made possible through <strong>Don Listwin</strong>, founder of BelizeKids.org and the Canary Foundation, whose philanthropic vision aimed to fill systemic gaps in pediatric healthcare on the island. His collaboration with <strong>Dr. Ann Caroline Fisher</strong>, a Stanford ophthalmologist, ensured the clinic's integration into both global health education and community-specific needs.</p>
 
       <p>The SBVC operates through a unique tripartite partnership:</p>
@@ -102,7 +102,7 @@ export const projects: ProjectRecord[] = [
         <li><strong>BCVI and the San Pedro Lions Club</strong> offer localized continuity of care, including subsidized eyewear and referrals for advanced treatments</li>
       </ul>
 
-      <h3 class="text-xl font-bold text-belize-green mt-6 mb-2">Services and Impact</h3>
+      <h2 class="text-xl font-bold text-belize-green mt-6 mb-2">Services and Impact</h2>
       <p>While prioritizing children, the SBVC adopts an inclusive approach:</p>
       <ul class="list-disc pl-6 my-3 space-y-1">
         <li><strong>Free comprehensive screenings</strong> for minors, including assessments for refractive errors, strabismus, amblyopia, and congenital conditions</li>
@@ -112,7 +112,7 @@ export const projects: ProjectRecord[] = [
 
       <p>During its inaugural year (2017), the clinic conducted five sessions, serving approximately 30 patients daily. By 2020, services expanded to week-long clinics held multiple times annually.</p>
 
-      <h3 class="text-xl font-bold text-belize-green mt-6 mb-2">Educational Integration</h3>
+      <h2 class="text-xl font-bold text-belize-green mt-6 mb-2">Educational Integration</h2>
       <p>The SBVC serves as a training site for Stanford ophthalmology residents, offering hands-on experience in low-resource settings. This aligns with the <strong>Stanford Center for Innovation in Global Health</strong>'s mission to develop replicable models for international eye care.</p>
 
       <p>In 2021, Dr. Steven Binder and Dr. Natacha Villegas from Stanford resumed travel to SBVC after a COVID-related pause. They examined over 60 patients, ranging from pediatric ages to older adults, providing glasses for students and diagnosing various eye conditions.</p>
@@ -122,7 +122,7 @@ export const projects: ProjectRecord[] = [
         <footer class="text-sm mt-2">— Dr. Natacha Villegas, Chief Ophthalmology Resident, Stanford University</footer>
       </blockquote>
 
-      <h3 class="text-xl font-bold text-belize-green mt-6 mb-2">Ongoing Challenges and Future Plans</h3>
+      <h2 class="text-xl font-bold text-belize-green mt-6 mb-2">Ongoing Challenges and Future Plans</h2>
       <p>Between visits, some patients had to travel to the mainland for eye care. To address this gap, SBVC has trained a local ophthalmic technician to perform basic vision screening, first via Zoom and then in person.</p>
 
       <p>Future plans include:</p>

@@ -335,7 +335,9 @@ const Navbar: React.FC = () => {
       <div className="container-custom flex justify-between items-center">
         <Link to="/" className="flex min-w-0 items-center z-20">
           <img 
-            src="/lovable-uploads/cc1bb947-c2e0-4bd5-8ffc-d1667dfb614e.png" 
+            src="/images/belize-kids-logo.png"
+            width={700}
+            height={106}
             alt="BelizeKIDS.ORG Logo" 
             className="h-auto w-[210px] max-w-full lg:w-[264px]"
           />
@@ -413,7 +415,9 @@ const Navbar: React.FC = () => {
                 <SheetClose asChild>
                   <Link to="/" className="min-w-0">
                     <img
-                      src="/lovable-uploads/cc1bb947-c2e0-4bd5-8ffc-d1667dfb614e.png"
+                      src="/images/belize-kids-logo.png"
+                      width={700}
+                      height={106}
                       alt="BelizeKIDS.ORG Logo"
                       className="h-auto w-[210px] max-w-full"
                     />

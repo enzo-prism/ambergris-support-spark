@@ -29,7 +29,7 @@ const Privacy: React.FC = () => {
                 <h1 className="text-4xl md:text-5xl font-bold text-belize-green mb-8">Privacy Policy</h1>
                 <p className="text-gray-600 mb-8">Last Updated: December 2024</p>
                 
-                <div className="prose prose-lg max-w-none space-y-8">
+                <div className="max-w-none space-y-8">
                   <section>
                     <h2 className="text-2xl font-bold text-gray-900 mb-4">1. Our Commitment to Your Privacy</h2>
                     <p className="text-gray-700 leading-relaxed">

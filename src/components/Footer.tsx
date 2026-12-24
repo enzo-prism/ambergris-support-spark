@@ -27,7 +27,9 @@ const Footer: React.FC = () => {
           <div className="space-y-4 md:pr-4">
             <Link to="/" className="inline-block w-full max-w-[245px]">
               <Image
-                src="/lovable-uploads/cc1bb947-c2e0-4bd5-8ffc-d1667dfb614e.png"
+                src="/images/belize-kids-logo.png"
+                width={700}
+                height={106}
                 alt="Belize Kids Logo"
                 className="h-auto w-full"
               />
@@ -43,15 +45,15 @@ const Footer: React.FC = () => {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-gray-900">
+            <h2 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-gray-900">
               Quick Links
-            </h3>
-            <ul className="space-y-2.5">
+            </h2>
+            <ul className="space-y-1.5">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-gray-600 transition-colors hover:text-belize-green"
+                    className="inline-block py-1 text-sm text-gray-600 transition-colors hover:text-belize-green"
                   >
                     {link.label}
                   </Link>
@@ -60,7 +62,7 @@ const Footer: React.FC = () => {
               <li>
                 <a
                   href="/#contact"
-                  className="text-sm text-gray-600 transition-colors hover:text-belize-green"
+                  className="inline-block py-1 text-sm text-gray-600 transition-colors hover:text-belize-green"
                 >
                   Contact
                 </a>
@@ -70,15 +72,15 @@ const Footer: React.FC = () => {
 
           {/* Column 3: Resources */}
           <div>
-            <h3 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-gray-900">
+            <h2 className="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-gray-900">
               Resources
-            </h3>
-            <ul className="space-y-2.5">
+            </h2>
+            <ul className="space-y-1.5">
               {resourceLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-gray-600 transition-colors hover:text-belize-green"
+                    className="inline-block py-1 text-sm text-gray-600 transition-colors hover:text-belize-green"
                   >
                     {link.label}
                   </Link>
@@ -89,9 +91,9 @@ const Footer: React.FC = () => {
 
           {/* Column 4: Connect + CTA */}
           <div className="space-y-4">
-            <h3 className="mb-1 font-heading text-sm font-semibold uppercase tracking-wider text-gray-900">
+            <h2 className="mb-1 font-heading text-sm font-semibold uppercase tracking-wider text-gray-900">
               Get Involved
-            </h3>
+            </h2>
             <p className="text-sm text-gray-600">
               Monthly gifts support school supplies, scholarships and eye care in Belize.
             </p>
@@ -126,10 +128,10 @@ const Footer: React.FC = () => {
             © {new Date().getFullYear()} Belize Kids. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="text-xs text-gray-500 transition-colors hover:text-belize-green">
+            <Link to="/privacy" className="py-2 text-xs text-gray-500 transition-colors hover:text-belize-green">
               Privacy Policy
             </Link>
-            <Link to="/terms" className="text-xs text-gray-500 transition-colors hover:text-belize-green">
+            <Link to="/terms" className="py-2 text-xs text-gray-500 transition-colors hover:text-belize-green">
               Terms of Service
             </Link>
           </div>

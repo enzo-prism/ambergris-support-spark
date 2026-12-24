@@ -82,7 +82,7 @@ const InvestmentOptions: React.FC = () => {
                     <div>
                       <h4 className="font-bold text-xl mb-2 text-gray-800">Tax Deductible</h4>
                       <p className="text-gray-700">
-                        All investments are tax-deductible through our U.S.-based 501(c)(3) non-profit 
+                        All investments are tax-deductible through our U.S.-based <span className="whitespace-nowrap">501(c)(3)</span> non-profit 
                         organization. You'll receive a receipt for your tax records.
                       </p>
                     </div>
@@ -123,7 +123,7 @@ const InvestmentOptions: React.FC = () => {
                         window.location.href = "/#contact";
                       }}
                     >
-                      <Mail className="mr-2 h-4 w-4" />
+                      <Mail className="h-4 w-4" />
                       Contact Us
                     </Button>
                   </div>
@@ -139,7 +139,7 @@ const InvestmentOptions: React.FC = () => {
                         trackInvestmentClick("investment_options", "monthly_investment")
                       }
                     >
-                      <PiggyBank className="mr-2 h-5 w-5" />
+                      <PiggyBank className="h-5 w-5" />
                       Explore Monthly Giving
                     </Link>
                   </Button>

@@ -35,9 +35,9 @@ const MembershipPromo: React.FC = () => {
                   trackInvestmentClick("membership_promo", "monthly_investment")
                 }
               >
-                <PiggyBank className="mr-2 h-5 w-5" />
+                <PiggyBank className="h-5 w-5" />
                 Learn About Investing
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight className="h-5 w-5" />
               </Link>
             </Button>
           </div>

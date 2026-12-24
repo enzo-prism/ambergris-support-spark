@@ -22,7 +22,7 @@ const ContactSection: React.FC = () => {
     <section id="contact" className="py-10 md:py-16 bg-gradient-to-b from-white to-gray-50 scroll-mt-20">
       <div className="container-custom">
         <div className="max-w-3xl mx-auto text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-belize-green">Get In Touch</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-gray-900">Get In Touch</h2>
           <p className="text-lg text-gray-700 max-w-2xl mx-auto">
             Have questions or want to learn more about Belize Kids?
             We'd love to hear from you.
@@ -30,19 +30,19 @@ const ContactSection: React.FC = () => {
           <div className="w-24 h-1 bg-belize-green mx-auto mt-6 rounded-full"></div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 items-start md:grid-cols-12 gap-8">
           <div className="md:col-span-5">
-            <Card className="h-full overflow-hidden border-none bg-belize-green shadow-lg">
-              <div className="flex h-full flex-col p-5 text-white lg:p-8">
+            <Card className="overflow-hidden border-none bg-belize-green shadow-lg">
+              <div className="flex flex-col p-5 text-white lg:p-8">
                 <h3 className="mb-6 text-2xl font-bold text-white">Contact Information</h3>
                 <p className="text-white/90 mb-8">
                   Whether you're interested in volunteering, donating, or learning more about our mission,
                   we're here to help.
                 </p>
 
-                <div className="flex flex-1 flex-col justify-around gap-6">
+                <div className="flex flex-col gap-8">
                   <div className="flex items-center gap-4">
-                    <div className="bg-white/20 p-3 rounded-full">
+                    <div className="bg-white/20 p-3 rounded-full shrink-0">
                       <Mail className="h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -52,7 +52,7 @@ const ContactSection: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <div className="bg-white/20 p-3 rounded-full">
+                    <div className="bg-white/20 p-3 rounded-full shrink-0">
                       <MapPin className="h-6 w-6 text-white" />
                     </div>
                     <div>
@@ -65,7 +65,7 @@ const ContactSection: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <div className="bg-white/20 p-3 rounded-full">
+                    <div className="bg-white/20 p-3 rounded-full shrink-0">
                       <MessageSquare className="h-6 w-6 text-white" />
                     </div>
                     <div>

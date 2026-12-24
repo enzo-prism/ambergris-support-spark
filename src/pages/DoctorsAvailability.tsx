@@ -76,7 +76,7 @@ const DoctorsAvailability: React.FC = () => {
 
           <div className="mb-12">
             <Card className="mb-8">
-              <CardHeader className="pb-2">
+              <CardHeader className="pb-4">
                 <h2 className="text-xl md:text-2xl font-semibold flex items-center gap-2">
                   <Calendar className="h-5 w-5 shrink-0 text-belize-green" />
                   When is the next eye clinic in San Pedro?
@@ -99,7 +99,7 @@ const DoctorsAvailability: React.FC = () => {
                     ))
                   ) : (
                     <Alert className="border-belize-green/20 bg-belize-light/50">
-                      <Calendar className="h-4 w-4 text-belize-green" />
+                      <Calendar className="h-4 w-4 !text-belize-green" />
                       <AlertTitle className="text-belize-green">No clinic dates posted yet</AlertTitle>
                       <AlertDescription className="text-sm text-gray-600">
                         Check back before making travel plans.
@@ -108,8 +108,8 @@ const DoctorsAvailability: React.FC = () => {
                   )}
                 </div>
               </CardContent>
-              <CardFooter className="flex justify-center pt-2 pb-4">
-                <p className="text-center text-sm text-gray-600 max-w-md">
+              <CardFooter className="pb-6">
+                <p className="text-sm text-gray-600">
                   <Link className="font-semibold text-belize-green underline" to="/#contact">Ask Belize Kids about the next visit</Link>.
                   Include “San Pedro eye clinic” in your inquiry.
                 </p>
@@ -117,11 +117,11 @@ const DoctorsAvailability: React.FC = () => {
             </Card>
           </div>
 
-          <div className="text-center mb-4">
-            <h2 className="text-lg md:text-xl font-semibold text-belize-green mb-2">
+          <div className="mb-8">
+            <h2 className="mb-2 text-xl font-semibold text-belize-green">
               Where is the clinic?
             </h2>
-            <p className="text-gray-600 mb-4">
+            <p className="text-gray-700 mb-4">
               The clinic is on the second floor of the San Pedro Lions Den on Barrier Reef Drive,
               next to San Pedro Roman Catholic School in San Pedro, Ambergris Caye, Belize.
             </p>
@@ -146,7 +146,7 @@ const DoctorsAvailability: React.FC = () => {
             <Image 
               src="/lovable-uploads/5c98d9b7-c36a-4f65-a62f-e9a9f52e87f0.png"
               alt="A clinician performing an eye examination for a student at the Stanford Belize Vision Clinic"
-              className="h-64 w-full rounded-lg object-cover shadow-md"
+              className="aspect-[4/3] w-full rounded-lg object-cover shadow-md sm:aspect-video"
             />
           </div>
         </div>

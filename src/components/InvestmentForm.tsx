@@ -15,7 +15,7 @@ const InvestmentForm: React.FC = () => (
           <p className="mb-4 text-gray-700">
             We can help you set up a monthly gift. Online payments are not available yet.
           </p>
-          <Button asChild variant="belizeBlue" className="h-auto min-h-11 whitespace-normal px-3 py-2 text-center">
+          <Button asChild variant="belizeBlue" className="h-auto min-h-11 whitespace-normal px-5 py-2 text-center">
             <a href="#membership-form">Ask about monthly giving</a>
           </Button>
         </div>

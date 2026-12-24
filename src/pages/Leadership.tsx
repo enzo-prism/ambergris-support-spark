@@ -39,14 +39,14 @@ const Leadership: React.FC = () => {
       <Navbar />
       
       <main className="pt-20 bg-gradient-to-b from-white to-belize-light/30">
-        <section className="py-16">
+        <section className="py-10 md:py-16">
           <div className="container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             {/* Introduction */}
             <div className="max-w-4xl mx-auto mb-16 text-center">
               <h1 className="text-4xl md:text-5xl font-bold text-belize-green mb-4">Our Leadership Team</h1>
               <p className="text-lg text-gray-700 leading-relaxed">
-                Don Listwin and Hilary Valentine co-founded Belize Kids. In Belize, co-executive
+                Don Listwin and Hilary Valentine <span className="whitespace-nowrap">co-founded</span> Belize Kids. In Belize, <span className="whitespace-nowrap">co-executive</span>{" "}
                 directors Rebecca Coutant and Jeff Spiegel work with local partners on school
                 projects and eye care in San Pedro.
               </p>

@@ -31,11 +31,11 @@ const ProjectInternalLinks: React.FC<ProjectInternalLinksProps> = ({ currentProj
   return (
     <Card className="mt-8 bg-gray-50">
       <CardContent className="p-6">
-        <h3 className="text-xl font-bold mb-4 text-belize-green">Related Projects</h3>
+        <h2 className="text-xl font-bold mb-4 text-belize-green">Related Projects</h2>
         
         {relatedProjects.length > 0 && (
           <div className="mb-6">
-            <h4 className="text-lg font-semibold mb-3 text-gray-800 capitalize">More {currentProject.category} Projects</h4>
+            <h3 className="text-lg font-semibold mb-3 text-gray-800 capitalize">More {currentProject.category} Projects</h3>
             <div className="space-y-2">
               {relatedProjects.map((project, index) => (
                 <Link 
@@ -45,7 +45,7 @@ const ProjectInternalLinks: React.FC<ProjectInternalLinksProps> = ({ currentProj
                   className="flex items-center justify-between p-3 bg-white rounded-md hover:bg-belize-light transition-colors"
                 >
                   <div>
-                    <h5 className="text-sm font-medium text-belize-green">{project.title}</h5>
+                    <h4 className="text-sm font-medium text-belize-green">{project.title}</h4>
                     <span className="text-xs text-gray-500">{project.date}</span>
                   </div>
                   <ArrowRight className="ml-2 h-4 w-4 shrink-0 text-gray-500" />
@@ -57,7 +57,7 @@ const ProjectInternalLinks: React.FC<ProjectInternalLinksProps> = ({ currentProj
         
         {otherProjects.length > 0 && (
           <div>
-            <h4 className="text-lg font-semibold mb-3 text-gray-800">Other Projects</h4>
+            <h3 className="text-lg font-semibold mb-3 text-gray-800">Other Projects</h3>
             <div className="space-y-2">
               {otherProjects.map((project, index) => (
                 <Link 
@@ -67,7 +67,7 @@ const ProjectInternalLinks: React.FC<ProjectInternalLinksProps> = ({ currentProj
                   className="flex items-center justify-between p-3 bg-white rounded-md hover:bg-belize-light transition-colors"
                 >
                   <div>
-                    <h5 className="text-sm font-medium text-belize-green">{project.title}</h5>
+                    <h4 className="text-sm font-medium text-belize-green">{project.title}</h4>
                     <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500">
                       <span className="capitalize">{project.category}</span>
                       <span>•</span>

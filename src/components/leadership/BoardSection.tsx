@@ -16,9 +16,9 @@ const BoardSection: React.FC<BoardSectionProps> = ({ members }) => {
     <Card className="bg-belize-light border-belize-sand">
       <CardContent className="pt-6">
         <h2 className="text-3xl font-bold mb-6 text-belize-green">Our US Board of Directors</h2>
-        <div className="prose prose-lg max-w-none text-gray-700 mb-6">
+        <div className="mb-6 text-base leading-relaxed text-gray-700 md:text-lg">
           <p>
-            Belize Kids is proudly registered as a 501(c)(3) non-profit organization in the United States. 
+            Belize Kids is proudly registered as a <span className="whitespace-nowrap">501(c)(3)</span> non-profit organization in the United States. 
             Our US board of directors plays a crucial role in guiding the organization's strategic direction 
             and ensuring financial transparency. The board includes:
           </p>
@@ -35,7 +35,7 @@ const BoardSection: React.FC<BoardSectionProps> = ({ members }) => {
           ))}
         </ul>
         
-        <p className="text-lg text-gray-700">
+        <p className="text-base leading-relaxed text-gray-700 md:text-lg">
           Together, they bring a wealth of experience and a shared passion for making 
           a difference in the lives of Belizean children.
         </p>

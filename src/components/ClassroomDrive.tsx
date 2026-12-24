@@ -33,7 +33,7 @@ const ClassroomDrive: React.FC = () => {
             <School className="h-5 w-5" />
             Current Initiative
           </Badge>
-          <h2 className="mb-4 text-3xl font-bold text-belize-blue md:text-4xl">New Horizon School Classroom Addition</h2>
+          <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">New Horizon School Classroom Addition</h2>
           <p className="mx-auto max-w-3xl text-lg text-gray-700">
             Help us build an additional classroom at ACB school to support the growing educational needs in San Pedro.
           </p>
@@ -78,7 +78,7 @@ const ClassroomDrive: React.FC = () => {
                   <p className="text-gray-700 mb-4">
                     As the island is growing, the need for more classrooms is also growing.
                   </p>
-                  <p className="text-gray-700 font-bold text-lg mb-4 text-center">
+                  <p className="text-gray-700 font-bold text-lg text-center">
                     WE ARE ASKING FOR YOUR HELP.
                   </p>
                 </div>
@@ -152,7 +152,7 @@ const ClassroomDrive: React.FC = () => {
                     </div>
                     <div>
                       <p className="text-gray-700">
-                        And, as always, your donation is tax-deductible as BKO is a US 501(c)(3) organization.
+                        And, as always, your donation is tax-deductible as BKO is a US <span className="whitespace-nowrap">501(c)(3)</span> organization.
                         <br />
                         <span className="font-semibold">Belize Kids TAX ID 81-2841433</span>
                         <br />
